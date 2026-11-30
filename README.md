@@ -16,7 +16,7 @@
 > - **面向**：刚拿到交互设计期末 / 作品集题目的同学，以及需要复盘、迭代已有方案的学习者。
 > - **怎么用**：先按 Skill 的五段工作流追问自己，再对照本仓库的网页、海报、手卡、短剧逐件拆解，最后按清单产出自己的方案。
 > - **产出**：问题定义、用户与痛点清单、载体与链路机制图，以及汇报网页、海报、手卡、叙事短剧等成套物料。
-> - **入口**：[`skill/SKILL.md`](skill/SKILL.md) ｜ [设计原理参考](skill/references/design-principles.md) ｜ [交付验收清单](skill/references/deliverable-checklist.md) ｜ [范例成品拆解](skill/references/case-anatomy.md)
+> - **入口**：[`skill/SKILL.md`](skill/SKILL.md) ｜ [设计原理参考](skill/references/design-principles.md) ｜ [提示词模板](skill/references/design-prompts.md) ｜ [交付验收清单](skill/references/deliverable-checklist.md) ｜ [范例成品拆解](skill/references/case-anatomy.md)
 
 ## 一、项目一句话
 
@@ -32,7 +32,11 @@ ICU 里清醒却发不出声的患者，被机器轰鸣、管路约束和无菌�
 
 纵向滚动的完整设计推导：技术能力 → 用户画像 → 场景故事 → 案例与竞品 → 产品定位 → 载体与机制 → 交互链路 → 设计原则。
 
-本地直接双击打开 `index.html` 即可浏览；部署到 GitHub Pages 后同目录结构可直接生效。
+下方为网页录屏演示（已 2 倍速，50 秒）：
+
+<video controls width="100%" src="assets/web/presentation_html_2x.mp4"></video>
+
+> 若页面内视频未自动播放，可点此打开：[网页录屏演示（2 倍速）](assets/web/presentation_html_2x.mp4)。网页源文件保留在仓库内，可本地双击打开浏览；本仓库不做在线托管，预览以录屏为准。
 
 ### 2. 可印刷海报 — [`poster.html`](poster.html) / [`poster.png`](poster.png)
 
@@ -96,10 +100,11 @@ ICU 里清醒却发不出声的患者，被机器轰鸣、管路约束和无菌�
 
 ```
 skill/
-├── SKILL.md                      # 主入口：五段工作流、范例对照、课堂使用路径
+├── SKILL.md                      # 主入口：五段工作流、上手路径、范例对照
 └── references/
     ├── design-principles.md      # 设计原理速查：原理落点 + 苏格拉底追问
-    ├── deliverable-checklist.md   # 各类物料的产出标准与上线前自检清单
+    ├── design-prompts.md         # 网页 / 海报 / 卡片 / 配图可复用提示词模板
+    ├── deliverable-checklist.md  # 各类物料的产出标准与上线前自检清单
     └── case-anatomy.md           # 本仓库范例成品拆解：决策意图与可复用手法
 ```
 
@@ -133,8 +138,12 @@ NasoVoce-ICU-Interaction-Final/
 ├── skill/                # 可复用设计 Skill（本仓库重点）
 │   ├── SKILL.md
 │   └── references/
+│       ├── design-principles.md
+│       ├── design-prompts.md
+│       ├── deliverable-checklist.md
+│       └── case-anatomy.md
 ├── assets/
-│   ├── web/             # 网页引用的配图（A / B / D / new）
+│   ├── web/             # 网页配图（A / B / D / new）与网页录屏演示视频
 │   ├── pptx_A/          # 海报引用的原始配图
 │   ├── discussion/      # 项目讨论与空间设计截图
 │   ├── pdf_pages/       # 原始方案 PDF 分页图
