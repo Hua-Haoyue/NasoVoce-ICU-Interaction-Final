@@ -32,11 +32,11 @@ ICU 里清醒却发不出声的患者，被机器轰鸣、管路约束和无菌�
 
 纵向滚动的完整设计推导：技术能力 → 用户画像 → 场景故事 → 案例与竞品 → 产品定位 → 载体与机制 → 交互链路 → 设计原则。
 
-下方为网页录屏演示（已 2 倍速，50 秒）：
+下方为网页录屏演示（3 倍速，约 34 秒，本页可直接播放）：
 
-<video controls width="100%" src="assets/web/presentation_html_2x.mp4"></video>
+https://github.com/user-attachments/assets/95a5f22b-c354-4772-95bf-b23149c86e2e
 
-> 若页面内视频未自动播放，可点此打开：[网页录屏演示（2 倍速）](assets/web/presentation_html_2x.mp4)。网页源文件保留在仓库内，可本地双击打开浏览；本仓库不做在线托管，预览以录屏为准。
+> 视频由 GitHub 附件托管，在 README 内直接播放；仓库另存一份 3 倍速录屏 [`presentation_html_demo.mp4`](assets/web/presentation_html_demo.mp4) 供下载。网页源文件保留在仓库内，可本地双击打开浏览；本仓库不做在线托管，预览以录屏为准。
 
 ### 2. 可印刷海报 — [`poster.html`](poster.html) / [`poster.png`](poster.png)
 
