@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>NasoVoce-ICU · 项目海报</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,600&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#f2f0e8; --bg-sage:#d9dccb; --paper:#f8f6ef; --paper-2:#efecdf;
+    --green:#5f7355; --green-deep:#3f5239; --green-soft:#8ba17f; --green-pale:#e3e8da;
+    --ink:#2a2e26; --sub:#6c7163; --line:rgba(70,84,62,.18);
+    --serif:"Playfair Display","Noto Serif SC",Georgia,"Songti SC",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#e7e4d9}
+  body{font-family:var(--sans);color:var(--ink);font-weight:300;-webkit-font-smoothing:antialiased}
+  @page{size:A4 portrait;margin:0}
+  .poster{
+    width:1240px;height:1754px;background:var(--bg);
+    margin:0 auto;padding:44px 56px 22px;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .poster::before{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 118px);
+    pointer-events:none;
+  }
+  .poster > *{position:relative;z-index:1}
+
+  /* ===== header ===== */
+  .p-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .p-top .mark{width:36px;height:36px;border-radius:50%;background:var(--green-deep);color:var(--bg);display:grid;place-items:center;font-style:italic;font-size:19px;flex:none}
+  .p-top .meta{font-family:var(--sans);font-size:12.5px;color:var(--sub);letter-spacing:.05em;text-align:right}
+  .p-kicker{margin-top:14px;font-family:var(--serif);font-style:italic;color:var(--green);letter-spacing:.24em;font-size:14px}
+  .p-title{font-family:var(--serif);font-weight:900;font-size:58px;line-height:1.02;letter-spacing:-.01em;margin-top:8px}
+  .p-title em{font-style:italic;color:var(--green-deep)}
+  .p-sub{font-family:var(--serif);font-weight:700;font-size:24px;margin-top:8px}
+  .p-lede{margin-top:8px;font-size:14.5px;color:var(--sub);max-width:720px;line-height:1.65}
+
+  /* ===== hero ===== */
+  .p-hero{position:relative;margin-top:14px}
+  .hero-circle{position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#a7bd93,#8ba17f 58%,#758c6a);opacity:.5;right:-70px;top:-60px}
+  .hero-panel{background:var(--paper);border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:0 30px 70px rgba(50,60,45,.16);position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.35fr 1fr;align-items:stretch}
+  .hero-img{background:var(--paper-2);padding:16px;display:flex;align-items:center;justify-content:center}
+  .hero-img img{width:100%;height:168px;object-fit:contain}
+  .hero-rail{padding:16px 20px;display:flex;flex-direction:column;gap:10px;border-left:1px solid var(--line)}
+  .rail-row{display:flex;gap:12px;align-items:flex-start}
+  .rail-no{flex:none;width:28px;height:28px;border-radius:10px;background:var(--green-pale);color:var(--green-deep);font-family:var(--serif);font-style:italic;display:grid;place-items:center;font-size:13px}
+  .rail-row b{font-family:var(--serif);font-size:15px;color:var(--green-deep);display:block}
+  .rail-row p{font-size:12px;color:var(--sub);line-height:1.6;margin-top:2px}
+  .rail-stats{display:flex;gap:10px;margin-top:auto;padding-top:6px}
+  .stat{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+  .stat .n{font-family:var(--serif);font-weight:700;font-size:23px;color:var(--green-deep)}
+  .stat .t{font-size:11px;color:var(--sub);margin-top:3px;line-height:1.5}
+
+  /* ===== middle split ===== */
+  .p-split{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-top:12px}
+  .block-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+  .block-head .no{font-family:var(--serif);font-style:italic;color:var(--green);letter-spacing:.18em;font-size:13px}
+  .block-head h3{font-family:var(--serif);font-size:20px;color:var(--green-deep)}
+
+  .patient{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:20px;display:flex;flex-direction:column}
+  .p-row{display:flex;gap:16px;align-items:center;padding:7px 0;border-top:1px dashed var(--line);flex:1}
+  .p-row:first-of-type{border-top:none;padding-top:2px}
+  .p-row .thumb{width:84px;height:84px;border-radius:18px;overflow:hidden;background:var(--bg-sage);flex:none}
+  .p-row .thumb img{width:100%;height:100%;object-fit:cover}
+  .p-row .rt .tag{display:inline-flex;border:1px solid var(--green-soft);color:var(--green-deep);border-radius:999px;padding:3px 12px;font-size:12px;background:var(--green-pale)}
+  .p-row .rt h4{font-family:var(--serif);font-size:17px;margin:8px 0 4px}
+  .p-row .rt p{font-size:13px;color:var(--sub);line-height:1.6}
+
+  .doctor{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:12px}
+  .doc-img{border-radius:18px;overflow:hidden;background:var(--paper-2);flex:none}
+  .doc-img img{width:100%;height:140px;object-fit:contain}
+  .doctor .db{display:flex;flex-direction:column;gap:8px}
+  .doctor .db h4{font-family:var(--serif);font-size:17px;color:var(--green-deep)}
+  .doctor .db p{font-size:13px;color:var(--sub);line-height:1.7}
+  .doc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+  .doc-tags span{border:1px solid var(--green-soft);color:var(--green-deep);border-radius:999px;padding:5px 12px;font-size:12px;background:var(--green-pale)}
+
+  /* ===== pain strip ===== */
+  .p-pain{margin-top:10px}
+  .pain-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .pain{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .pain img{width:100%;height:88px;object-fit:cover}
+  .pain .pb{padding:10px 15px}
+  .pain .pb h4{font-family:var(--serif);font-size:15.5px;color:var(--ink)}
+  .pain .pb p{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.6}
+
+  /* ===== mind-map chains ===== */
+  .p-mind{margin-top:10px}
+  .mm-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .mm{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:16px 22px;display:flex;flex-direction:column}
+  .mm-title{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .mm-title .ico{width:32px;height:32px;border-radius:12px;background:var(--green-pale);color:var(--green-deep);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:15px;flex:none}
+  .mm-title h3{font-family:var(--serif);font-size:17px;color:var(--green-deep)}
+  .mm-title .en{margin-left:auto;font-size:11px;color:var(--sub);letter-spacing:.14em;font-family:var(--serif);font-style:italic}
+  .mm-root{align-self:center;background:var(--green-deep);color:var(--bg);border-radius:999px;padding:8px 22px;text-align:center;margin-bottom:8px}
+  .mm-root .rt{font-family:var(--serif);font-size:15.5px}
+  .mm-root .rs{font-size:10.5px;opacity:.82;margin-top:2px;line-height:1.5}
+  .mm-branch{position:relative;display:flex;gap:13px;padding:5px 0;border-top:1px dashed var(--line);flex:1;align-items:center}
+  .mm-branch:first-of-type{border-top:none}
+  .mm-dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--green-soft);margin-top:7px;box-shadow:0 0 0 5px var(--green-pale)}
+  .mm-branch .bl{flex:1;display:flex;flex-direction:column;gap:1px}
+  .mm-branch .bl .tag{display:inline-flex;align-self:flex-start;border:1px solid var(--green-soft);color:var(--green-deep);border-radius:999px;padding:2px 11px;font-size:11px;background:var(--green-pale)}
+  .mm-branch .bl h4{font-family:var(--serif);font-size:13.5px;color:var(--ink)}
+  .mm-branch .bl p{font-size:11px;color:var(--sub);line-height:1.5}
+
+  /* ===== quote ===== */
+  .p-quote{margin-top:10px;text-align:center}
+  .p-quote span{font-family:var(--serif);font-weight:700;font-size:25px;line-height:1.4;color:var(--ink)}
+  .p-quote em{font-style:italic;color:var(--green-deep)}
+
+  /* ===== footer ===== */
+  .p-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;align-items:center}
+  .p-foot .by{font-family:var(--serif);font-size:14px;color:var(--green-deep);letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="p-top">
+    <span class="mark">N</span>
+    <span class="meta">交互设计概论 · 期末 Project　华浩悦 · 崔若祺 · 2026.11</span>
+  </div>
+
+  <div class="p-kicker">NasoVoce · ICU / Low-audibility Speech Interface</div>
+  <h1 class="p-title">NasoVoce <em>— ICU</em></h1>
+  <div class="p-sub">鼻梁可穿戴耳语交互系统</div>
+  <p class="p-lede">面向发声受限重症患者的低可听度语音交互方案：双传感器耳语接口，不提高音量、不依赖手部，完成表达、确认与分流。</p>
+
+  <!-- 主图 -->
+  <div class="p-hero">
+    <div class="hero-circle"></div>
+    <div class="hero-panel">
+      <div class="hero-grid">
+        <div class="hero-img"><img src="assets/pptx_A/s02_图片_3.png" alt="双输入音频增强架构：眼镜鼻托传感器，Mic 与 Vib 双路融合降噪"></div>
+        <div class="hero-rail">
+          <div class="rail-row">
+            <span class="rail-no">01</span>
+            <div><b>双路输入</b><p>Mic 采集气声，V2S200D 鼻托拾取振动。</p></div>
+          </div>
+          <div class="rail-row">
+            <span class="rail-no">02</span>
+            <div><b>融合降噪</b><p>D-DCCRN 双输入模型并行增强，抵御强噪。</p></div>
+          </div>
+          <div class="rail-row">
+            <span class="rail-no">03</span>
+            <div><b>双通道输出</b><p>一路语音通讯，一路 ASR 抽取意图与紧急度。</p></div>
+          </div>
+          <div class="rail-stats">
+            <div class="stat"><div class="n">≈ 13%</div><div class="t">−10 dB 模拟强噪 WER</div></div>
+            <div class="stat"><div class="n">136.9 ms</div><div class="t">端侧平均推理时延</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 患者三向分流 + 医护侧 -->
+  <div class="p-split">
+    <div class="patient">
+      <div class="block-head"><span class="no">01</span><h3>一条耳语 · 三向分流</h3></div>
+      <div class="p-row">
+        <div class="thumb"><img src="assets/pptx_A/s07_图片_8.png" alt="急性需求：夜里伤口疼痛"></div>
+        <div class="rt">
+          <span class="tag">分叉 ① · 急性</span>
+          <h4>不确认直报，极速闭环</h4>
+          <p>“伤口突然很疼” → 护士站告警 + 医护 AR 高亮，回执已通知。</p>
+        </div>
+      </div>
+      <div class="p-row">
+        <div class="thumb"><img src="assets/pptx_A/s07_图片_9.png" alt="慢性需求：中午想喝粥少放盐"></div>
+        <div class="rt">
+          <span class="tag">分叉 ② · 慢性</span>
+          <h4>二次确认，精准上报</h4>
+          <p>“中午想喝粥，少放盐” → 镜片回显，确认 / 修改 / 取消后再上报。</p>
+        </div>
+      </div>
+      <div class="p-row">
+        <div class="thumb"><img src="assets/pptx_A/s07_图片_10.png" alt="情感需求：深夜想家与害怕"></div>
+        <div class="rt">
+          <span class="tag">分叉 ③ · 情感</span>
+          <h4>本地陪伴，零医护打扰</h4>
+          <p>“那个声音让我有点害怕” → 端侧 AI 本地回应，隐私隔离。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="doctor">
+      <div class="doc-img"><img src="assets/pptx_A/s08_图片_3.png" alt="手术室主刀医生 AR 镜片回显血红蛋白结果"></div>
+      <div class="db">
+        <h4>医护侧 · 双手无菌，信息只落侧方视野</h4>
+        <p>唤醒词门控，低声查询后镜片回显检验值；只调阅原始结果，语音不控设备。</p>
+        <div class="doc-tags">
+          <span>唤醒词门控</span><span>镜片侧方回显</span><span>只取信息 · 不控设备</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 痛点图组 -->
+  <div class="p-pain">
+    <div class="block-head"><span class="no">02</span><h3>场景痛点</h3></div>
+    <div class="pain-grid">
+      <div class="pain"><img src="assets/web/new/pain_noise.jpg" alt="环境噪声淹没插画"><div class="pb"><h4>噪声淹没</h4><p>轰鸣中提取不出气声</p></div></div>
+      <div class="pain"><img src="assets/web/new/pain_limited.jpg" alt="身体活动受限插画"><div class="pb"><h4>活动受限</h4><p>无法高声，手写费力</p></div></div>
+      <div class="pain"><img src="assets/web/new/pain_alarm.jpg" alt="求助与自语混淆插画"><div class="pb"><h4>意图混淆</h4><p>延误求助或告警疲劳</p></div></div>
+      <div class="pain"><img src="assets/web/new/pain_speed.jpg" alt="速度与准确度冲突插画"><div class="pb"><h4>快慢冲突</h4><p>急性要快，慢性要准</p></div></div>
+    </div>
+  </div>
+
+  <!-- 双链路思维导图 -->
+  <div class="p-mind">
+    <div class="block-head"><span class="no">03</span><h3>交互链路 · 患者 / 医护双分支思维导图</h3></div>
+    <div class="mm-grid">
+      <div class="mm">
+        <div class="mm-title"><span class="ico">P</span><h3>患者侧链路</h3><span class="en">PATIENT</span></div>
+        <div class="mm-root">
+          <div class="rt">耳语采集 · 端侧闭环</div>
+          <div class="rs">双传感 → 融合降噪 → 转写 → 意图分级</div>
+        </div>
+        <div class="mm-branch">
+          <span class="mm-dot"></span>
+          <div class="bl">
+            <span class="tag">急性 · 不确认直报</span>
+            <h4>极速闭环告警</h4>
+            <p>护士站告警 + 医护 AR 高亮，回执已通知。</p>
+          </div>
+        </div>
+        <div class="mm-branch">
+          <span class="mm-dot"></span>
+          <div class="bl">
+            <span class="tag">慢性 · 二次确认</span>
+            <h4>精准上报需求</h4>
+            <p>镜片回显，确认 / 修改 / 取消后再上报。</p>
+          </div>
+        </div>
+        <div class="mm-branch">
+          <span class="mm-dot"></span>
+          <div class="bl">
+            <span class="tag">情感 · 本地陪伴</span>
+            <h4>零医护打扰回应</h4>
+            <p>端侧 AI 本地回应，隐私隔离不入库。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mm">
+        <div class="mm-title"><span class="ico">D</span><h3>医护侧链路</h3><span class="en">DOCTOR</span></div>
+        <div class="mm-root">
+          <div class="rt">侧方视野 · 只取信息</div>
+          <div class="rs">唤醒词门控 → 低声调阅 → 镜片回显</div>
+        </div>
+        <div class="mm-branch">
+          <span class="mm-dot"></span>
+          <div class="bl">
+            <span class="tag">门控 · 唤醒词</span>
+            <h4>先唤醒，后响应</h4>
+            <p>非唤醒状态不拾取语音，避免误触发。</p>
+          </div>
+        </div>
+        <div class="mm-branch">
+          <span class="mm-dot"></span>
+          <div class="bl">
+            <span class="tag">调阅 · 低声查询</span>
+            <h4>只读检验值与病历摘要</h4>
+            <p>双手无菌不离术野，低声提问即可。</p>
+          </div>
+        </div>
+        <div class="mm-branch">
+          <span class="mm-dot"></span>
+          <div class="bl">
+            <span class="tag">回显 · AR 叠加</span>
+            <h4>信息落侧方视野</h4>
+            <p>关键数值高亮回显，不遮挡主视野。</p>
+          </div>
+        </div>
+        <div class="mm-branch">
+          <span class="mm-dot"></span>
+          <div class="bl">
+            <span class="tag">边界 · 不控设备</span>
+            <h4>语音不下达操作指令</h4>
+            <p>仅调阅原始结果，设备操作仍走物理按键。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-quote">
+    <span>让说不出话的人<em>被听见</em>，也让听得见的系统，<em>懂得分寸</em>。</span>
+  </div>
+
+  <div class="p-foot">
+    <div class="by">Poster 设计者：华浩悦 2025533093</div>
+  </div>
+
+</div>
+</body>
+</html>

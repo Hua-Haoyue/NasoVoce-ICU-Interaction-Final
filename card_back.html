@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>NasoVoce-ICU · 手卡背面</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,600&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#f7f1e3; --paper-2:#efe6d2; --paper-3:#e9dfc7;
+    --green:#6b7d5a; --green-deep:#43523a; --green-soft:#93a87f; --green-pale:#e6e9d6;
+    --crayon:#8a6f4d; --ink:#33302a; --sub:#6f6759; --line:rgba(90,80,60,.28);
+    --serif:"Playfair Display","Noto Serif SC",Georgia,"Songti SC",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#ddd5c2;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  @page{size:1200px 1600px;margin:0}
+  .sheet{width:1200px;margin:0 auto}
+  .card{
+    width:1200px;height:1600px;position:relative;overflow:hidden;
+    background-color:var(--paper);
+    background-image:radial-gradient(rgba(120,100,70,.07) 1px,transparent 1.5px),
+      repeating-linear-gradient(0deg,rgba(120,100,70,.035) 0 2px,transparent 2px 6px);
+    background-size:16px 16px,100% 6px;
+    border:2px solid var(--line);border-radius:34px;
+    box-shadow:0 30px 80px rgba(70,60,40,.22);
+    display:flex;flex-direction:column;padding:60px 64px 44px;gap:34px;
+  }
+
+  .scrib{position:absolute;border:2.5px dashed var(--green-soft);border-radius:50%;opacity:.35;z-index:0}
+  .scrib.s1{width:300px;height:300px;left:-110px;top:180px}
+  .scrib.s2{width:220px;height:220px;right:-80px;bottom:220px}
+  .card > .top,.card > .head,.card > .qrwrap,.card > .by{position:relative;z-index:1}
+
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .kicker{font-family:var(--serif);font-style:italic;color:var(--green);letter-spacing:.2em;font-size:15px}
+  .mark{width:52px;height:52px;border-radius:48% 52% 50% 50%;background:var(--green-deep);color:var(--paper);
+    display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:26px;transform:rotate(-6deg)}
+
+  .head{text-align:center;margin-top:18px}
+  .head .bn{font-family:var(--serif);font-size:28px;letter-spacing:.04em;color:var(--green-deep)}
+  .head .bn em{color:var(--green);font-style:italic}
+  .head h2{font-family:var(--serif);font-weight:900;font-size:52px;line-height:1.14;margin-top:18px;letter-spacing:-.01em;color:var(--green-deep)}
+  .head p{font-size:19px;color:var(--sub);margin-top:14px}
+
+  .qrwrap{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;justify-items:center}
+  .qrcard{background:var(--paper-2);border:2px solid var(--line);border-radius:30px 26px 32px 24px;
+    padding:50px 36px 38px;display:flex;flex-direction:column;align-items:center;gap:30px;
+    width:100%;max-width:500px}
+  .qrcard:nth-child(1){transform:rotate(-1deg)}
+  .qrcard:nth-child(2){transform:rotate(1deg)}
+  .qrtile{background:#fff;border:2px solid var(--line);border-radius:22px 18px 24px 16px;padding:24px;
+    width:100%;display:grid;place-items:center}
+  .qrtile img{width:100%;max-width:380px;height:auto;object-fit:contain;display:block}
+  .qrlabel{font-family:var(--serif);font-size:22px;color:var(--green-deep);letter-spacing:.03em}
+  .qrcap{font-size:15px;color:var(--sub)}
+
+  .by{margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+    border-top:2px dashed var(--line);padding-top:22px}
+  .by .bl{font-family:var(--serif);font-size:18px;color:var(--green-deep);letter-spacing:.06em}
+  .by .br{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--sub);letter-spacing:.14em}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- 手卡背面 · 3:4 竖版（独立文件） -->
+  <div class="card">
+    <div class="scrib s1"></div>
+    <div class="scrib s2"></div>
+
+    <div class="top">
+      <span class="kicker">NasoVoce · ICU / Low-audibility Speech Interface</span>
+      <span class="mark">N</span>
+    </div>
+
+    <div class="head">
+      <div class="bn">Naso<em>Voce</em> — ICU</div>
+      <h2>扫码 · 查看更多</h2>
+      <p>视频演示与项目海报，扫码即可查看。</p>
+    </div>
+
+    <div class="qrwrap">
+      <div class="qrcard">
+        <div class="qrtile"><img src="Video_QRcode.png" alt="视频二维码"></div>
+        <div class="qrlabel">Video_QRcode</div>
+        <div class="qrcap">项目视频演示</div>
+      </div>
+      <div class="qrcard">
+        <div class="qrtile"><img src="Poster_QRcode.png" alt="海报二维码"></div>
+        <div class="qrlabel">Poster_QRcode</div>
+        <div class="qrcap">项目海报</div>
+      </div>
+    </div>
+
+    <div class="by">
+      <span class="bl">设计者：华浩悦 2025533093</span>
+      <span class="br">ICU · Whispered, Heard</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

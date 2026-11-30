@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>NasoVoce-ICU · 手卡正面</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,600&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#f7f1e3; --paper-2:#efe6d2; --paper-3:#e9dfc7;
+    --green:#6b7d5a; --green-deep:#43523a; --green-soft:#93a87f; --green-pale:#e6e9d6;
+    --crayon:#8a6f4d; --ink:#33302a; --sub:#6f6759; --line:rgba(90,80,60,.28);
+    --serif:"Playfair Display","Noto Serif SC",Georgia,"Songti SC",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#ddd5c2;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  @page{size:1200px 1600px;margin:0}
+  .sheet{width:1200px;margin:0 auto}
+  .card{
+    width:1200px;height:1600px;position:relative;overflow:hidden;
+    background-color:var(--paper);
+    background-image:radial-gradient(rgba(120,100,70,.07) 1px,transparent 1.5px),
+      repeating-linear-gradient(0deg,rgba(120,100,70,.035) 0 2px,transparent 2px 6px);
+    background-size:16px 16px,100% 6px;
+    border:2px solid var(--line);border-radius:34px;
+    box-shadow:0 30px 80px rgba(70,60,40,.22);
+    display:flex;flex-direction:column;padding:60px 64px 44px;gap:26px;
+  }
+
+  /* 蜡笔涂鸦装饰 */
+  .scrib{position:absolute;border:2.5px dashed var(--green-soft);border-radius:50%;opacity:.35;z-index:0}
+  .scrib.s1{width:300px;height:300px;left:-110px;top:180px}
+  .scrib.s2{width:220px;height:220px;right:-80px;bottom:220px}
+  .card > .top,.card > .head,.card > .hero,.card > .tagline,.card > .chips,.card > .flows,.card > .stats,.card > .by{position:relative;z-index:1}
+
+  /* 顶部 */
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .kicker{font-family:var(--serif);font-style:italic;color:var(--green);letter-spacing:.2em;font-size:15px}
+  .mark{width:52px;height:52px;border-radius:48% 52% 50% 50%;background:var(--green-deep);color:var(--paper);
+    display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:26px;transform:rotate(-6deg)}
+
+  /* 标题 */
+  .head .brand{display:flex;align-items:baseline;gap:14px}
+  .bn{font-family:var(--serif);font-size:30px;letter-spacing:.04em;color:var(--green-deep)}
+  .bn em{color:var(--green);font-style:italic}
+  h2{font-family:var(--serif);font-weight:900;font-size:60px;line-height:1.14;margin-top:18px;letter-spacing:-.01em}
+  h2 .hl{position:relative;color:var(--green-deep);white-space:nowrap}
+  h2 .hl::after{content:"";position:absolute;left:-4px;right:-4px;bottom:6px;height:14px;background:var(--green-pale);border-radius:8px;z-index:-1;transform:rotate(-1deg)}
+
+  /* 主视觉 */
+  .hero{border:2px solid var(--line);border-radius:30px 26px 32px 24px;overflow:hidden;background:var(--paper-2);
+    padding:18px;transform:rotate(-.6deg)}
+  .hero img{width:100%;height:470px;object-fit:cover;border-radius:22px 18px 24px 16px;display:block}
+
+  .tagline{font-size:22px;color:var(--sub);line-height:1.8;text-align:center}
+  .tagline em{font-style:italic;color:var(--green-deep);font-weight:600}
+
+  /* 关键词贴纸 */
+  .chips{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .chips span{border:2px solid var(--green-soft);color:var(--green-deep);border-radius:999px;
+    padding:11px 24px;font-size:17px;background:var(--green-pale);letter-spacing:.03em}
+  .chips span:nth-child(1){transform:rotate(-1.5deg)}
+  .chips span:nth-child(2){transform:rotate(1deg)}
+  .chips span:nth-child(3){transform:rotate(-.8deg)}
+
+  /* 三向分流 */
+  .flows{display:flex;flex-direction:column;gap:14px}
+  .frow{display:flex;gap:18px;align-items:center;background:var(--paper-2);border:2px solid var(--line);
+    border-radius:24px 20px 26px 18px;padding:16px 24px}
+  .badge{flex:none;width:46px;height:46px;border-radius:50% 45% 55% 50%;background:var(--green-pale);
+    color:var(--green-deep);font-family:var(--serif);font-style:italic;display:grid;place-items:center;font-size:19px}
+  .fbody{flex:1;min-width:0}
+  .ft{font-family:var(--serif);font-size:19px;color:var(--green-deep)}
+  .fd2{font-size:15px;color:var(--sub);margin-top:4px;line-height:1.6}
+  .ftag{flex:none;border:1.5px solid var(--green-soft);border-radius:999px;padding:6px 16px;
+    font-size:13px;color:var(--green-deep);background:var(--paper);letter-spacing:.04em}
+
+  /* 数据条 */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .ms{background:var(--paper-2);border:2px solid var(--line);border-radius:24px;padding:22px 26px}
+  .ms .n{font-family:var(--serif);font-weight:700;font-size:34px;color:var(--green-deep);white-space:nowrap}
+  .ms .t{font-size:14px;color:var(--sub);margin-top:6px}
+
+  .by{margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+    border-top:2px dashed var(--line);padding-top:22px}
+  .by .bl{font-family:var(--serif);font-size:18px;color:var(--green-deep);letter-spacing:.06em}
+  .by .br{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--sub);letter-spacing:.14em}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- 手卡正面 · 3:4 竖版 -->
+  <div class="card">
+    <div class="scrib s1"></div>
+    <div class="scrib s2"></div>
+
+    <div class="top">
+      <span class="kicker">NasoVoce · ICU / Low-audibility Speech Interface</span>
+      <span class="mark">N</span>
+    </div>
+
+    <div class="head">
+      <div class="brand"><span class="bn">Naso<em>Voce</em> — ICU</span></div>
+      <h2>鼻梁可穿戴<br><span class="hl">耳语交互系统</span></h2>
+    </div>
+
+    <div class="hero"><img src="assets/web/new/crayon_hero.jpg" alt="蜡笔手绘：病床患者佩戴鼻托传感器轻声耳语"></div>
+
+    <p class="tagline">让说不出话的人<em>被听见</em>，也让听得见的系统，懂得<em>分寸</em>。</p>
+
+    <div class="chips">
+      <span>双传感耳语</span><span>三向分流</span><span>软硬兜底</span>
+    </div>
+
+    <div class="flows">
+      <div class="frow">
+        <span class="badge">01</span>
+        <div class="fbody"><div class="ft">不确认直报</div><div class="fd2">伤口突发疼痛，极速告警闭环。</div></div>
+        <span class="ftag">急性</span>
+      </div>
+      <div class="frow">
+        <span class="badge">02</span>
+        <div class="fbody"><div class="ft">二次确认上报</div><div class="fd2">镜片回显确认后，再精准上报。</div></div>
+        <span class="ftag">慢性</span>
+      </div>
+      <div class="frow">
+        <span class="badge">03</span>
+        <div class="fbody"><div class="ft">本地 AI 陪伴</div><div class="fd2">端侧回应，隐私隔离零打扰。</div></div>
+        <span class="ftag">情感</span>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="ms"><div class="n">≈ 13%</div><div class="t">−10 dB 模拟强噪 WER</div></div>
+      <div class="ms"><div class="n">136.9 ms</div><div class="t">端侧平均推理时延</div></div>
+    </div>
+
+    <div class="by">
+      <span class="bl">设计者：华浩悦 2025533093</span>
+      <span class="br">ICU · Whispered, Heard</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

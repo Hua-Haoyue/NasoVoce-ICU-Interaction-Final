@@ -1,0 +1,26 @@
+# 本地打包产物（不入库，仅本机保留）
+*.zip
+
+# 历史备份页面
+archive_index_v0.html
+archive_index_v1.html
+
+# 重复的源文件目录
+/项目思考汇报-0102-v2/
+
+# PPT 解包原始大图（未被最终页面引用，溯源见 source/）
+assets/pptx_A/raw/
+assets/pptx_B_old/raw/
+assets/pptx_B_old/s01_图片_39.png
+assets/pptx_B_old/s07_图片_38.png
+assets/pptx_B_old/s07_图片_40.png
+assets/pptx_B_old/s07_图片_42.png
+assets/pptx_B_old/s09_图片_39.png
+
+# 系统与编辑器临时文件
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
