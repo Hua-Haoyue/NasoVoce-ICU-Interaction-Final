@@ -27,14 +27,9 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-weight:300;
-    line-height:1.95;
-    letter-spacing:.02em;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+    background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-weight:300;line-height:1.8;letter-spacing:.02em;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
   ::selection{background:var(--green-pale);color:var(--green-deep)}
   .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
@@ -42,187 +37,92 @@
   img{max-width:100%;display:block}
 
   /* ---------- nav ---------- */
-  .nav{
-    position:sticky;top:18px;z-index:60;
-    margin:18px auto 0;max-width:1180px;padding:0 40px;
-  }
-  .nav-bar{
-    display:flex;align-items:center;justify-content:space-between;
-    background:rgba(248,246,239,.78);backdrop-filter:blur(12px);
-    border:1px solid var(--line);border-radius:999px;
-    padding:10px 12px 10px 22px;
-  }
+  .nav{position:sticky;top:18px;z-index:60;margin:18px auto 0;max-width:1180px;padding:0 40px}
+  .nav-bar{display:flex;align-items:center;justify-content:space-between;background:rgba(248,246,239,.78);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:10px 12px 10px 22px}
   .brand{display:flex;align-items:center;gap:12px;font-family:var(--serif)}
-  .brand .mark{
-    width:34px;height:34px;border-radius:50%;
-    background:var(--green-deep);color:#f2f0e8;
-    display:grid;place-items:center;font-style:italic;font-size:18px;
-  }
+  .brand .mark{width:34px;height:34px;border-radius:50%;background:var(--green-deep);color:#f2f0e8;display:grid;place-items:center;font-style:italic;font-size:18px}
   .brand .b-name{font-size:15px;letter-spacing:.08em}
   .brand .b-name em{color:var(--green);font-style:italic}
   .nav-links{display:flex;gap:6px;align-items:center}
-  .nav-links a{
-    font-size:14px;padding:8px 16px;border-radius:999px;color:var(--sub);
-    transition:color .25s,background .25s;
-  }
+  .nav-links a{font-size:14px;padding:8px 16px;border-radius:999px;color:var(--sub);transition:color .25s,background .25s}
   .nav-links a:hover{color:var(--green-deep);background:var(--green-pale)}
   .nav-links a.cta{background:var(--green-deep);color:#f2f0e8}
   .nav-links a.cta:hover{background:var(--green)}
 
   /* ---------- hero ---------- */
   .hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden}
-  .hero-bg{
-    position:absolute;inset:0;
-    background:
-      repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 120px),
-      var(--bg-sage);
-  }
-  .hero-circle{
-    position:absolute;width:560px;height:560px;border-radius:50%;
-    background:radial-gradient(circle at 38% 32%,#a7bd93 0%,#8ba17f 42%,#758c6a 100%);
-    right:12%;top:18%;opacity:.85;
-    filter:saturate(.9);
-  }
-  .hero-circle::after{
-    content:"";position:absolute;inset:0;border-radius:50%;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
-    mix-blend-mode:overlay;
-  }
-  .hero-arc{
-    position:absolute;left:-120px;bottom:-160px;width:520px;height:520px;
-    border-radius:50%;background:var(--paper);opacity:.7;
-  }
+  .hero-bg{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 120px),var(--bg-sage)}
+  .hero-circle{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#a7bd93 0%,#8ba17f 42%,#758c6a 100%);right:12%;top:18%;opacity:.85;filter:saturate(.9)}
+  .hero-circle::after{content:"";position:absolute;inset:0;border-radius:50%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");mix-blend-mode:overlay}
+  .hero-arc{position:absolute;left:-120px;bottom:-160px;width:520px;height:520px;border-radius:50%;background:var(--paper);opacity:.7}
   .hero-inner{position:relative;z-index:2;padding:90px 0}
-  .hero-kicker{
-    font-family:var(--serif);font-style:italic;color:var(--green-deep);
-    letter-spacing:.22em;font-size:14px;margin-bottom:26px;
-  }
-  .hero h1{
-    font-family:var(--serif);font-weight:900;
-    font-size:clamp(3.2rem,7.2vw,5.6rem);line-height:1.04;letter-spacing:-.01em;
-  }
+  .hero-kicker{font-family:var(--serif);font-style:italic;color:var(--green-deep);letter-spacing:.22em;font-size:14px;margin-bottom:26px}
+  .hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(3.2rem,7.2vw,5.6rem);line-height:1.04;letter-spacing:-.01em}
   .hero h1 .line2{color:var(--green-deep);font-style:italic}
-  .hero-sub{
-    margin-top:28px;max-width:560px;font-size:17px;color:var(--ink);font-weight:300;
-  }
-  .hero-meta{
-    margin-top:42px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;
-  }
-  .chip{
-    border:1px solid var(--line);border-radius:999px;padding:8px 18px;
-    font-size:13.5px;color:var(--sub);background:rgba(248,246,239,.6);
-  }
+  .hero-sub{margin-top:28px;max-width:560px;font-size:17px;font-weight:300}
+  .hero-meta{margin-top:42px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:13.5px;color:var(--sub);background:rgba(248,246,239,.6)}
   .chip strong{color:var(--green-deep);font-weight:500}
-  .hero-tag{
-    margin-top:34px;font-family:var(--serif);font-style:italic;font-size:18px;
-    color:var(--green-deep);max-width:420px;
-  }
+  .hero-tag{margin-top:34px;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--green-deep);max-width:420px}
 
   /* ---------- section ---------- */
   section.block{padding:110px 0 30px}
-  .kicker{
-    font-family:var(--serif);font-style:italic;color:var(--green);
-    letter-spacing:.24em;font-size:13px;text-transform:uppercase;margin-bottom:18px;
-  }
-  .sec-title{
-    font-family:var(--serif);font-weight:700;font-size:clamp(2rem,3.6vw,2.9rem);
-    line-height:1.15;margin-bottom:18px;
-  }
+  .kicker{font-family:var(--serif);font-style:italic;color:var(--green);letter-spacing:.24em;font-size:13px;text-transform:uppercase;margin-bottom:18px}
+  .sec-title{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.15;margin-bottom:16px}
   .sec-title em{font-style:italic;color:var(--green-deep)}
-  .sec-lede{max-width:640px;color:var(--sub);font-size:16px;margin-bottom:48px}
+  .sec-lede{max-width:640px;color:var(--sub);font-size:15.5px;margin-bottom:44px}
+
+  /* ---------- picture card (图为主，悬亮出文字) ---------- */
   .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
   .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .card{
-    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-    padding:30px 30px;
-  }
-  .card h3{
-    font-family:var(--serif);font-weight:600;font-size:20px;margin-bottom:14px;
-  }
-  .card h3 .no{color:var(--green);font-style:italic;margin-right:10px}
-  .card p{color:var(--sub);font-size:15px}
-  .card ul{margin-top:6px;list-style:none}
-  .card li{position:relative;padding-left:22px;margin:12px 0;color:var(--sub);font-size:15px}
-  .card li::before{
-    content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;border-radius:50%;
-    background:var(--green-soft);
-  }
-  .tag{
-    display:inline-flex;border:1px solid var(--green-soft);color:var(--green-deep);
-    border-radius:999px;padding:5px 14px;font-size:13px;margin:4px 6px 4px 0;
-    background:var(--green-pale);
-  }
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
 
-  /* ---------- hot hover ---------- */
-  .hot{
-    border-bottom:1px dashed var(--green-soft);cursor:help;
-    color:var(--green-deep);font-weight:400;
-  }
-  .hot img{display:none}
-  #pop{
-    position:fixed;z-index:100;pointer-events:none;opacity:0;
-    transform:scale(.96) translateY(6px);transition:opacity .25s ease,transform .25s ease;
-    width:33vw;max-width:540px;
-    background:var(--paper);border:1px solid var(--line);border-radius:18px;
-    box-shadow:0 24px 60px rgba(50,60,45,.22);overflow:hidden;
-  }
+  .pic{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:help;transition:transform .3s ease,box-shadow .3s ease}
+  .pic:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(50,60,45,.16)}
+  .pic .pic-img{aspect-ratio:4/3;overflow:hidden;background:var(--bg-sage)}
+  .pic .pic-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .pic:hover .pic-img img{transform:scale(1.04)}
+  .pic figcaption{padding:20px 22px}
+  .pic .p-title{font-family:var(--serif);font-weight:600;font-size:17px;margin-bottom:4px}
+  .pic .p-sub{color:var(--sub);font-size:13.5px}
+  .pic.tall .pic-img{aspect-ratio:1/1}
+
+  /* 小图卡（链路节点内） */
+  .mini-pic{border-radius:16px;overflow:hidden;background:var(--bg-sage);margin-top:12px}
+  .mini-pic img{width:100%;height:120px;object-fit:cover}
+
+  /* ---------- 文字浮层（悬停图片弹出大段文字，不再放大图） ---------- */
+  #pop{position:fixed;z-index:100;pointer-events:none;opacity:0;transform:scale(.96) translateY(6px);transition:opacity .25s ease,transform .25s ease;width:360px;max-width:82vw;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(50,60,45,.22);padding:22px 24px}
   #pop.on{opacity:1;transform:scale(1) translateY(0)}
-  #pop img{width:100%;object-fit:contain;max-height:46vh;background:var(--paper-2)}
-  #pop .pop-cap{
-    padding:12px 16px;font-size:13px;color:var(--sub);line-height:1.6;
-    border-top:1px solid var(--line);
-  }
+  #pop .pop-title{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--green-deep);margin-bottom:10px}
+  #pop .pop-body{color:var(--sub);font-size:14px;line-height:1.75}
 
-  /* ---------- design space full page ---------- */
+  /* ---------- design space ---------- */
   .space-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
-  .space-frame{
-    position:relative;border-radius:var(--radius);overflow:hidden;
-    background:var(--paper);border:1px solid var(--line);
-    box-shadow:0 30px 70px rgba(50,60,45,.18);
-  }
+  .space-frame{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--paper);border:1px solid var(--line);box-shadow:0 30px 70px rgba(50,60,45,.18)}
   .space-frame img{width:100%;height:auto;transition:transform .6s ease}
   .space-tabs{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
-  .space-tab{
-    border:1px solid var(--line);background:var(--paper);border-radius:18px;
-    padding:16px 20px;text-align:left;cursor:pointer;
-    font-family:var(--serif);font-size:16px;color:var(--ink);
-    transition:background .25s,border-color .25s,transform .25s;
-  }
+  .space-tab{border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:16px 20px;text-align:left;cursor:pointer;font-family:var(--serif);font-size:16px;color:var(--ink);transition:background .25s,border-color .25s,transform .25s}
   .space-tab:hover{transform:translateX(4px)}
   .space-tab.active{background:var(--green-pale);border-color:var(--green-soft);color:var(--green-deep)}
+  .space-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
   .space-panel h4{font-family:var(--serif);font-size:17px;margin-bottom:10px;color:var(--green-deep)}
   .space-panel p{font-size:14.5px;color:var(--sub)}
 
-  /* ---------- table ---------- */
-  .tbl{width:100%;border-collapse:collapse;background:var(--paper);border-radius:var(--radius);overflow:hidden;font-size:14.5px}
-  .tbl th{
-    text-align:left;font-family:var(--serif);font-weight:600;color:var(--green-deep);
-    padding:16px 18px;border-bottom:1px solid var(--line);font-size:14px;
-  }
-  .tbl td{padding:16px 18px;border-bottom:1px solid var(--line);color:var(--sub);vertical-align:top}
-  .tbl tr:last-child td{border-bottom:none}
-  .tbl td:first-child{color:var(--ink);font-weight:400}
-
   /* ---------- chain ---------- */
-  .chain-card{
-    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-    padding:30px;margin-top:28px;
-  }
+  .chain-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px;margin-top:28px}
   .chain-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:20px}
   .chain-head h3{font-family:var(--serif);font-size:20px}
   .chain-head .who{font-size:13px;color:var(--sub)}
   .chain-track{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}
-  .c-node{
-    flex:1;min-width:160px;background:var(--bg);border:1px solid var(--line);
-    border-radius:20px;padding:20px;
-    transition:opacity .45s ease,transform .45s ease,border-color .3s ease;
-  }
+  .c-node{flex:1;min-width:170px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:20px;transition:opacity .45s ease,transform .45s ease,border-color .3s ease}
   html.js .c-node{opacity:0;transform:translateY(14px) scale(.97)}
   html.js .c-node.revealed{opacity:1;transform:none}
   .c-node .n-label{font-size:12px;color:var(--green);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
   .c-node h4{font-family:var(--serif);font-size:16.5px;margin-bottom:6px}
-  .c-node p{font-size:13.5px;color:var(--sub)}
   .c-node .meta{margin-top:10px;font-size:12px;color:var(--green-deep);border-top:1px dashed var(--line);padding-top:8px}
+  .c-node p{font-size:13.5px;color:var(--sub);margin-top:6px}
   .chain-ctrl{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
   .btn-step{border:none;background:var(--green-deep);color:#f2f0e8;border-radius:999px;padding:11px 22px;font-size:14px;cursor:pointer;font-family:var(--sans)}
   .btn-step:disabled{background:var(--green-soft);cursor:default}
@@ -231,69 +131,32 @@
 
   /* ---------- framework ---------- */
   .diamond{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
-  .diamond .d{
-    background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;
-  }
+  .diamond .d{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px}
   .diamond .d .step{font-family:var(--serif);font-style:italic;color:var(--green);letter-spacing:.16em}
   .diamond .d h4{font-family:var(--serif);font-size:19px;margin:8px 0 10px}
   .diamond .d p{font-size:13.5px;color:var(--sub)}
   .circle-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
-  .circle-card{
-    border:1px solid var(--line);border-radius:var(--radius);padding:30px;text-align:center;background:var(--paper);
-  }
-  .circle-card .badge{
-    width:64px;height:64px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;
-    background:var(--green-pale);color:var(--green-deep);font-family:var(--serif);font-style:italic;font-size:22px;
-  }
+  .circle-card{border:1px solid var(--line);border-radius:var(--radius);padding:30px;text-align:center;background:var(--paper)}
+  .circle-card .badge{width:64px;height:64px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:var(--green-pale);color:var(--green-deep);font-family:var(--serif);font-style:italic;font-size:22px}
   .circle-card h4{font-family:var(--serif);font-size:18px;margin-bottom:10px}
   .circle-card p{font-size:13.5px;color:var(--sub)}
+  .fw-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}
+  .fw-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .fw-card h3{font-family:var(--serif);font-weight:600;font-size:19px;margin-bottom:14px}
+  .fw-card ul{list-style:none}
+  .fw-card li{position:relative;padding-left:22px;margin:12px 0;color:var(--sub);font-size:14.5px}
+  .fw-card li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--green-soft)}
+  .fw-card li strong{color:var(--ink);font-weight:500}
 
-  /* ---------- scenario ---------- */
-  .story{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
-  .story .s-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .story .s-card .s-img{aspect-ratio:4/3;overflow:hidden;background:var(--bg-sage)}
-  .story .s-card .s-img img{width:100%;height:100%;object-fit:cover}
-  .story .s-body{padding:24px}
-  .story .s-body .s-tag{font-size:12px;color:var(--green);letter-spacing:.2em;text-transform:uppercase}
-  .story .s-body h4{font-family:var(--serif);font-size:19px;margin:8px 0 12px}
-  .story .s-body p{font-size:14px;color:var(--sub)}
-
-  /* ---------- carrier strip ---------- */
-  .carriers{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
-  .carrier{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px}
-  .carrier .c-img{aspect-ratio:1/1;border-radius:16px;overflow:hidden;margin-bottom:16px;background:var(--bg-sage)}
-  .carrier .c-img img{width:100%;height:100%;object-fit:cover}
-  .carrier h4{font-family:var(--serif);font-size:16px;margin-bottom:8px}
-  .carrier p{font-size:13px;color:var(--sub)}
-
-  /* ---------- highlight list ---------- */
-  .hl{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:24px}
-  .hl .h{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px}
-  .hl .h .n{font-family:var(--serif);font-style:italic;color:var(--green);font-size:26px}
-  .hl .h h4{font-family:var(--serif);font-size:16px;margin:10px 0 10px}
-  .hl .h p{font-size:13px;color:var(--sub)}
-
-  /* ---------- footer / summary ---------- */
-  footer{
-    margin-top:120px;padding:80px 0 60px;background:var(--bg-sage);position:relative;overflow:hidden;
-  }
+  /* ---------- footer ---------- */
+  footer{margin-top:120px;padding:80px 0 60px;background:var(--bg-sage);position:relative;overflow:hidden}
   footer .wrap{position:relative;z-index:1}
-  .footer-side{
-    position:absolute;top:0;bottom:0;width:32%;object-fit:cover;
-    opacity:.10;pointer-events:none;z-index:0;filter:saturate(.85);
-  }
-  .footer-side.left{left:0;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent);mask-image:linear-gradient(to right,#000 55%,transparent)}
-  .footer-side.right{right:0;-webkit-mask-image:linear-gradient(to left,#000 55%,transparent);mask-image:linear-gradient(to left,#000 55%,transparent)}
   .summary-hero{text-align:center;padding:40px 0 10px}
   .summary-ring{position:relative;width:240px;height:240px;margin:0 auto 36px}
   .ring-svg{width:100%;height:100%;animation:spin 26s linear infinite}
   .ring-svg text{font-family:var(--serif);font-size:13.5px;fill:var(--green-deep);letter-spacing:.12em}
   .ring-badge{position:absolute;inset:0;display:grid;place-items:center}
-  .ring-badge::before{
-    content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-    width:110px;height:110px;border-radius:50%;
-    background:radial-gradient(circle at 38% 32%,#a7bd93,#8ba17f 60%,#758c6a);
-  }
+  .ring-badge::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#a7bd93,#8ba17f 60%,#758c6a)}
   .ring-badge span{position:relative;z-index:1;font-family:var(--serif);font-style:italic;font-size:34px;color:#f2f0e8}
   .big-statement{font-family:var(--serif);font-weight:700;font-size:clamp(2.4rem,5vw,4rem);line-height:1.22}
   .big-statement em{font-style:italic;color:var(--green-deep)}
@@ -302,15 +165,12 @@
   .kw-card .kw{font-family:var(--serif);font-weight:700;font-size:26px;color:var(--green-deep);margin-bottom:10px}
   .kw-card p{font-size:13.5px;color:var(--sub)}
   @keyframes spin{to{transform:rotate(360deg)}}
-  footer .big{
-    font-family:var(--serif);font-weight:700;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.2;
-  }
-  footer .big em{font-style:italic;color:var(--green-deep)}
-  footer .qa{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  footer .qa .q{background:rgba(248,246,239,.7);border:1px solid var(--line);border-radius:20px;padding:24px}
-  footer .qa .q h4{font-family:var(--serif);font-size:16px;margin-bottom:8px}
-  footer .qa .q p{font-size:13.5px;color:var(--sub)}
   .foot-note{margin-top:36px;font-size:12.5px;color:var(--sub);line-height:1.8}
+
+  /* ---------- footer side images ---------- */
+  .footer-side{position:absolute;top:0;bottom:0;width:32%;object-fit:cover;opacity:.10;pointer-events:none;z-index:0;filter:saturate(.85)}
+  .footer-side.left{left:0;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent);mask-image:linear-gradient(to right,#000 55%,transparent)}
+  .footer-side.right{right:0;-webkit-mask-image:linear-gradient(to left,#000 55%,transparent);mask-image:linear-gradient(to left,#000 55%,transparent)}
 
   /* ---------- reveal ---------- */
   .rv{transition:opacity .7s ease,transform .7s ease}
@@ -319,18 +179,17 @@
 
   /* ---------- responsive ---------- */
   @media (max-width:1024px){
-    .grid-2,.grid-3,.story,.circle-row,.space-layout{grid-template-columns:1fr 1fr}
-    .carriers,.hl,.diamond{grid-template-columns:1fr 1fr}
+    .grid-2,.grid-3,.circle-row,.space-layout{grid-template-columns:1fr 1fr}
+    .grid-4,.grid-5,.diamond{grid-template-columns:1fr 1fr}
     .space-layout{grid-template-columns:1fr}
-    .nav-links a:not(.cta){display:none}
     .footer-side{display:none}
+    .nav-links a:not(.cta){display:none}
   }
   @media (max-width:680px){
     .wrap{padding:0 22px}
-    .grid-2,.grid-3,.story,.circle-row,.carriers,.hl,.diamond,footer .qa,.summary-keywords{grid-template-columns:1fr}
+    .grid-2,.grid-3,.grid-4,.grid-5,.circle-row,.diamond,.fw-grid,.summary-keywords{grid-template-columns:1fr}
     .chain-track{flex-direction:column}
-    #pop{width:80vw;max-width:80vw}
-    #pop img{max-height:38vh}
+    #pop{width:82vw;max-width:82vw}
   }
 </style>
 </head>
@@ -349,8 +208,9 @@
       <a href="#story">场景</a>
       <a href="#case">竞品</a>
       <a href="#product">方案</a>
-      <a href="#space">设计空间</a>
+      <a href="#space">空间</a>
       <a href="#mechanism">交互</a>
+      <a href="#confirm">确认</a>
       <a href="#framework">框架</a>
       <a class="cta" href="#summary">总结</a>
     </div>
@@ -365,295 +225,210 @@
   <div class="wrap hero-inner">
     <div class="hero-kicker">Interaction Design · Final Project · 2026.11</div>
     <h1>NasoVoce <span class="line2">— ICU</span><br>鼻梁可穿戴耳语交互系统</h1>
-    <p class="hero-sub">面向发声受限重症患者的低可听度语音交互设计方案：基于双传感器耳语接口，在不提高音量、不依赖手部操作的前提下完成表达、确认与分流。</p>
+    <p class="hero-sub">不提高音量、不靠双手，把一句微弱耳语转成可核对、可分流的回应。</p>
     <div class="hero-meta">
       <span class="chip">课程 · <strong>交互设计概论</strong></span>
       <span class="chip">组员 · <strong>华浩悦、崔若祺</strong></span>
-      <span class="chip">场景 · <strong>ICU 患者沟通 / 手术室医护协作</strong></span>
+      <span class="chip">场景 · <strong>ICU 沟通 / 手术室协作</strong></span>
     </div>
-    <p class="hero-tag">让说不出话的人被听见，<br>也让听得见的系统懂得分寸。</p>
+    <p class="hero-tag">让说不出话的人被听见，<br>也让系统懂得分寸。</p>
   </div>
 </header>
 
 <main>
 
-<!-- ================= 01 技术分析（A 段，保留原文原图） ================= -->
+<!-- ================= 01 技术 ================= -->
 <section class="block" id="tech">
   <div class="wrap">
     <div class="kicker rv">Part 01 · Technology</div>
-    <h2 class="sec-title rv">技术分析：先把能力说清楚，<em>再推导设计空间</em></h2>
-    <p class="sec-lede rv">从技术原理、能力边界到应用形式，先说明 NasoVoce 是什么、能做到什么程度；再由技术特点推导出我们的设计空间切分。</p>
+    <h2 class="sec-title rv">What is Nasovoce？</h2>
+    <p class="sec-lede rv">双传感采集 → 融合降噪 → 语音转写；悬浮图片可看说明。</p>
 
-    <div class="grid-2">
-      <div class="card rv">
-        <h3><span class="no">01</span>技术是什么</h3>
-        <p><span class="hot" data-cap="双输入音频增强架构：Mic 采集声音，Vib 采集机械振动，两路信号联合处理后输出增强音频"><img src="assets/web/A/s02_图片_3.png" alt="双输入音频增强架构图">NasoVoce：一种低可听度语音输入技术（low-audibility speech interface）</span></p>
-        <ul>
-          <li>主要载体形式：<span class="hot" data-cap="眼镜鼻托：传感器藏于鼻托内侧，是本方案主要评估原型"><img src="assets/web/A/s04_图片_3.png" alt="鼻托传感器原型">眼镜-鼻托</span></li>
-          <li><span class="hot" data-cap="麦克风（Mic）采集声音；振动传感器（Vib）采集机械振动"><img src="assets/web/A/s02_图片_3.png" alt="Mic 与 Vib 两路信号">麦克风（Mic）：采集声音</span>；<span class="hot" data-cap="振动传感器采集皮肤与机械振动通道"><img src="assets/web/A/s07_图片_11.jpg" alt="颈部振动传感器示意">振动传感器（Vib）</span>采集机械振动</li>
-          <li>联合处理两路信号</li>
-          <li>输出增强后的音频</li>
-          <li>直接用于语音沟通 / 送入 ASR 转写</li>
-        </ul>
-      </div>
-
-      <div class="card rv">
-        <h3><span class="no">02</span>技术能力</h3>
-        <ul>
-          <li><span class="hot" data-cap="正常语音与耳语的频谱示例；相比麦克风 / 振动单通道，融合模型直接输出增强音频"><img src="assets/web/A/s03_图片_3.png" alt="正常语音与耳语频谱图">正常语音 / 耳语的频谱示例</span>：相比麦克风 / 振动通道，融合模型直接输出的是增强音频</li>
-          <li><span class="hot" data-cap="不同噪声条件下的识别错误率 WER / CER 曲线"><img src="assets/web/A/s03_图片_5.png" alt="WER 与 CER 随噪声水平变化曲线">不同噪声条件下的识别错误率（WER／CER）</span></li>
-          <li><span class="hot" data-cap="用 PESQ / STOI 评估音质与可懂度"><img src="assets/web/A/s03_图片_6.png" alt="PESQ 与 STOI 评分曲线">用 PESQ／STOI 评估音质和可懂度</span></li>
-          <li><span class="hot" data-cap="技术能力与限制：双模态（麦克风+振动）捕获低可听度耳语；信号不等于意图；双手受限场景下的核心动机与边界"><img src="assets/web/D/d4.jpg" alt="技术能力与限制讨论稿">局限：融合通常优于单用麦克风，但在较强噪声下，部分指标或评分不如单用振动通道</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="grid-2" style="margin-top:28px">
-      <div class="card rv">
-        <h3><span class="no">03</span>应用形式</h3>
-        <ul>
-          <li><strong>眼镜鼻托：</strong>主要评估原型</li>
-          <li><span class="hot" data-cap="上唇与鼻子之间贴肤式：手持传感器贴在上唇与鼻子之间的皮肤上，可通过皮肤传导可靠采集耳语"><img src="assets/web/A/s04_图片_3.png" alt="上唇与鼻子贴肤式传感器">上唇与鼻子之间贴肤式</span>：手持传感器，使其贴在上唇与鼻子之间的皮肤上——可以通过皮肤传导可靠地采集耳语</li>
-          <li><span class="hot" data-cap="颈部贴附式 / 喉部麦克风：将传感器贴在颈部，从颈部采集皮肤传导信号和发声信号"><img src="assets/web/A/s04_图片_4.png" alt="颈部贴附式传感器">颈部贴附式／喉部麦克风</span>：将传感器贴在颈部——可从颈部采集皮肤传导信号和发声信号</li>
-          <li>局限：仅通过测试证明可以采集信号，但未进行定量实验来测试转写效果</li>
-        </ul>
-      </div>
-
-      <div class="card rv">
-        <h3><span class="no">04</span>由技术推导设计空间</h3>
-        <p>技术的可供性是“把意图从发声动作里解耦出来”。三个维度沿「发起 → 加工 → 闭合」递进，覆盖一次交互的完整链路。</p>
-        <ul>
-          <li><span class="hot" data-cap="输入方式：项目里只有鼻腔振动，可以衍生出喉咙等其他器官"><img src="assets/web/D/d1_scene_space.jpg" alt="2×3×3 三维设计空间图">输入方式</span>：鼻腔振动，可衍生喉咙等其他器官</li>
-          <li><span class="hot" data-cap="反馈：项目硬件是 AR 眼镜，变体可为带传感器的口罩、AI Agent 等"><img src="assets/web/D/d6.jpg" alt="维度扩展与四个探索方案">反馈载体</span>：AR 眼镜之外，可衍生口罩、AI Agent 等变体</li>
-          <li>三个落点：<span class="hot" data-cap="主动求助：患者主动发起，护士站确认与告警响应"><img src="assets/web/B/s07_图片_38.jpg" alt="主动求助场景">主动求助</span>、<span class="hot" data-cap="主动静默：低负担的被动表达与风险预警"><img src="assets/web/B/s07_图片_40.jpg" alt="主动静默场景">主动静默</span>、<span class="hot" data-cap="被动监护：系统持续状态确认与风险隔离"><img src="assets/web/B/s07_图片_42.jpg" alt="被动监护场景">被动监护</span></li>
-        </ul>
-      </div>
+    <div class="grid-3">
+      <figure class="pic rv" data-title="双输入音频增强架构" data-cap="MEMS 麦克风采集气传导声音，V2S200D 振动传感器采集骨皮机械振动；两路信号联合处理，输出增强音频，再送入 ASR 转写。">
+        <div class="pic-img"><img src="assets/web/A/s02_图片_3.png" alt="双输入音频增强架构图"></div>
+        <figcaption><div class="p-title">双传感架构</div><div class="p-sub">Mic 声音 + Vib 振动，两路并行</div></figcaption>
+      </figure>
+      <figure class="pic rv" data-title="噪声下的识别精度" data-cap="不同噪声条件下的识别错误率（WER／CER）曲线；−10 dB 模拟强噪下 WER 约 13%，端侧平均推理 136.9 ms。">
+        <div class="pic-img"><img src="assets/web/A/s03_图片_5.png" alt="WER 与 CER 随噪声变化曲线"></div>
+        <figcaption><div class="p-title">识别边界</div><div class="p-sub">强噪下仍可用，但有误差上限</div></figcaption>
+      </figure>
+      <figure class="pic rv" data-title="三种采集形态" data-cap="眼镜鼻托为主要评估原型；另有上唇与鼻间贴肤式、颈部贴附式／喉部麦克风。目前仅验证可采集信号，尚未做转写定量实验。">
+        <div class="pic-img"><img src="assets/web/A/s04_图片_3.png" alt="鼻托与贴肤式传感器示意"></div>
+        <figcaption><div class="p-title">采集形态</div><div class="p-sub">鼻托 · 贴肤 · 颈贴</div></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ================= 02 用户画像（A 段，保留原文原图） ================= -->
+<!-- ================= 02 用户 ================= -->
 <section class="block" id="users">
   <div class="wrap">
     <div class="kicker rv">Part 02 · Users</div>
-    <h2 class="sec-title rv">用户画像：说话的人，<em>与听见的人</em></h2>
-    <p class="sec-lede rv">系统同时服务于发声受限患者与多床管理的医护人员；真正的用户不只是“说话的人”。</p>
+    <h2 class="sec-title rv">用户：说话的人，<em>与听见的人</em></h2>
+    <p class="sec-lede rv">系统同时服务发声受限患者与多床管理的医护。</p>
 
     <div class="grid-2">
-      <div class="card rv">
-        <h3><span class="no">核心</span>ICU / 重症清醒插管患者</h3>
-        <p><span class="hot" data-cap="ICU 病房场景：监护仪、呼吸机与卧床患者"><img src="assets/web/A/s05_图片_3.jpg" alt="ICU 患者病房场景">用户特点：</span>气管插管、镇静或极度虚弱会导致患者无法正常说话，仅能发出微弱气声；肢体活动受限。</p>
-        <ul>
-          <li>生理与生命支持需求</li>
-          <li>沟通与表达需求（需替代性沟通，且克服 ICU 的环境噪音）</li>
-          <li>心理与情感需求</li>
-        </ul>
-      </div>
-      <div class="card rv">
-        <h3><span class="no">扩展</span>手术室医护（主刀医生）</h3>
-        <p><span class="hot" data-cap="手术室内团队协作场景"><img src="assets/web/A/s06_图片_4.jpg" alt="手术室医护协作场景">用户特点：</span>需保持双手无菌，不能随意触碰设备，注意力保持在手术上，同时可能开展信息查询与团队协作。</p>
-        <ul>
-          <li>紧急资料调取（直显检验单）与普通查询（二次确认展示）</li>
-          <li>全息模型带教同步（主刀镜片、空间全息、大屏三端同步）</li>
-          <li>静默团队指令推送</li>
-        </ul>
-      </div>
+      <figure class="pic rv" data-title="核心用户：ICU 清醒插管患者" data-cap="气管插管、镇静或极度虚弱导致无法正常说话，仅能发出微弱气声；肢体活动受限。需求包括生理与生命支持、替代沟通（需克服 ICU 环境噪音）、心理与情感支持。">
+        <div class="pic-img"><img src="assets/web/A/s05_图片_3.jpg" alt="ICU 患者病房场景"></div>
+        <figcaption><div class="p-title">ICU 患者</div><div class="p-sub">说不出话 · 肢体受限 · 需要被快速听见</div></figcaption>
+      </figure>
+      <figure class="pic rv" data-title="扩展用户：手术室主刀医生" data-cap="双手无菌、不能触碰设备，注意力留在术野；需要免手调取检验结果、全息模型带教同步，以及静默的团队指令推送。">
+        <div class="pic-img"><img src="assets/web/A/s06_图片_4.jpg" alt="手术室医护协作场景"></div>
+        <figcaption><div class="p-title">手术室医生</div><div class="p-sub">双手无菌 · 不离术野 · 免手协作</div></figcaption>
+      </figure>
     </div>
 
     <div class="grid-3" style="margin-top:28px">
-      <div class="card rv">
-        <h3>次要用户 · ICU 当班护士</h3>
-        <p>同时管理多名患者，站位分散，无法守在单一床边。需要“床号 + 事项 + 紧急程度”的结构化告警，拒绝闲聊刷屏与误报打扰。</p>
-      </div>
-      <div class="card rv">
-        <h3>延展用户 · 术后嗓音损伤患者</h3>
-        <p>能小声说话但较费力；需求结构与 ICU 相似、紧急程度较低，可作为无镜框鼻垫形态的延展入口。</p>
-      </div>
-      <div class="card rv">
-        <h3>关键约束</h3>
-        <p>舒适度敏感 · 表达短 · 注意力有限 · 不学习复杂操作。用户的真实动机：用尽可能低的体力消耗，被快速听见、准确回应。</p>
-      </div>
+      <figure class="pic tall rv" data-title="次要用户：ICU 当班护士" data-cap="同时管理多名患者、站位分散，需要“床号 + 事项 + 紧急程度”的结构化告警，拒绝闲聊刷屏与误报打扰。">
+        <div class="pic-img"><img src="assets/web/new/pain_alarm.jpg" alt="护士站告警示意"></div>
+        <figcaption><div class="p-title">当班护士</div><div class="p-sub">结构化告警 · 防告警疲劳</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="延展用户：术后嗓音损伤患者" data-cap="能小声说话但较费力；需求结构与 ICU 相似、紧急程度较低，可作为无镜框鼻垫形态的延展入口。">
+        <div class="pic-img"><img src="assets/web/new/pain_limited.jpg" alt="术后嗓音损伤患者插画"></div>
+        <figcaption><div class="p-title">嗓音损伤者</div><div class="p-sub">低紧急度 · 延展入口</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="共同约束" data-cap="舒适度敏感、表达短、注意力有限、不学习复杂操作；真实动机是用最低体力消耗，被快速听见、准确回应。">
+        <div class="pic-img"><img src="assets/web/new/crayon_hero.jpg" alt="卧床患者蜡笔主视觉"></div>
+        <figcaption><div class="p-title">关键约束</div><div class="p-sub">省力 · 短表达 · 低负担</div></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ================= 03 场景故事（A 段 + 载体分工） ================= -->
+<!-- ================= 03 场景 ================= -->
 <section class="block" id="story">
   <div class="wrap">
     <div class="kicker rv">Part 03 · Scenario</div>
-    <h2 class="sec-title rv">场景故事：同一位患者，<em>三种需求，三种回应</em></h2>
-    <p class="sec-lede rv">患者小 A 在 ICU 住院，插管后难以正常说话，肢体活动受限；假设他清醒且能发出可被采集的微弱气声。</p>
+    <h2 class="sec-title rv">场景：同一位患者，<em>三种需求</em></h2>
+    <p class="sec-lede rv">三种需求，三种回应路径。</p>
 
-    <div class="story">
-      <div class="s-card rv">
-        <div class="s-img"><img src="assets/web/A/s07_图片_8.jpg" alt="急性需求：夜里伤口疼痛"></div>
-        <div class="s-body">
-          <div class="s-tag">01 · 急性需求</div>
-          <h4>“伤口突然很疼。”</h4>
-          <p>夜里，小 A 躺在 ICU 病床上，护士不在床边，他的伤口突然疼起来。小 A 用气声说「伤口突然很疼」→ 系统将识别到的内容作为可能需要尽快查看的求助转给护士。</p>
-        </div>
-      </div>
-      <div class="s-card rv">
-        <div class="s-img"><img src="assets/web/A/s07_图片_9.jpg" alt="慢性需求：中午想喝粥少放盐"></div>
-        <div class="s-body">
-          <div class="s-tag">02 · 慢性 / 非紧急需求</div>
-          <h4>“中午想喝粥，少放盐。”</h4>
-          <p>上午，小 A 想到中午想喝点粥，口味淡一些。用微弱气声说「中午想喝粥，少放盐」→ 系统询问「确认发送吗？」→ 确认后，偏好才发给当班护士；或护士在场时直接向护士传达信息。</p>
-        </div>
-      </div>
-      <div class="s-card rv">
-        <div class="s-img"><img src="assets/web/A/s07_图片_10.jpg" alt="情感需求：深夜想家与害怕"></div>
-        <div class="s-body">
-          <div class="s-tag">03 · 心理 / 情感需求</div>
-          <h4>“刚才那个声音让我有点害怕。”</h4>
-          <p>深夜，小 A 听见床边仪器响，不知道发生了什么，也开始想家。他既想弄清刚才的声音，也想有人陪他说几句话。系统简短询问「要请护士来看看吗？」→ 回答是 / 否 → 护士接手后到床边查看并解释；或由端侧 AI 介入，提供陪伴。</p>
-        </div>
-      </div>
+    <div class="grid-3">
+      <figure class="pic rv" data-title="急性需求：伤口突然很疼" data-cap="夜里护士不在床边，伤口突然疼起来。用气声说「伤口突然很疼」→ 判定急性，跳过二次确认，直报护士站与医护 AR。">
+        <div class="pic-img"><img src="assets/web/A/s07_图片_8.jpg" alt="急性需求：夜里伤口疼痛"></div>
+        <figcaption><div class="p-title">急性 · 疼痛</div><div class="p-sub">直报，极速闭环</div></figcaption>
+      </figure>
+      <figure class="pic rv" data-title="慢性需求：想喝粥，少放盐" data-cap="想到中午想喝点粥、口味淡一些。先说识别全文并请求确认；确认后偏好才发给护士，或护士在场时直接传达。">
+        <div class="pic-img"><img src="assets/web/A/s07_图片_9.jpg" alt="慢性需求：中午想喝粥"></div>
+        <figcaption><div class="p-title">慢性 · 偏好</div><div class="p-sub">先确认，再上报</div></figcaption>
+      </figure>
+      <figure class="pic rv" data-title="情感需求：有点害怕、想家" data-cap="深夜听见仪器响，既想弄清声音，也想有人陪。系统简短询问「要请护士来看看吗？」→ 是／否；高危情绪人工升级，日常陪伴留在端侧。">
+        <div class="pic-img"><img src="assets/web/A/s07_图片_10.jpg" alt="情感需求：深夜想家"></div>
+        <figcaption><div class="p-title">情感 · 陪伴</div><div class="p-sub">本地回应，零医护打扰</div></figcaption>
+      </figure>
     </div>
 
-    <div class="card rv" style="margin-top:28px">
-      <h3>场景故事 · 手术室医生</h3>
-      <p>手术进行中，主刀医生正在术野内操作，想核对当前患者最近一次血红蛋白检验结果。她双手戴着无菌手套，不能直接触碰屏幕，注意力也不适合长时间离开术野，需要的是免手调出一项明确的结果。</p>
-      <p style="margin-top:14px">主刀医生低声说「Naso 助手，查最近一次血红蛋白」→ 系统用简短提示回显「最近一次血红蛋白，确认查看？」→ 医生低声说「确认」→ <span class="hot" data-cap="医生端 AR 眼镜：镜片在不遮挡术野的位置显示检验值、单位与采样时间；系统只调阅原始结果，不给出临床决策"><img src="assets/web/A/s08_图片_3.jpg" alt="主刀医生 AR 镜片显示血红蛋白结果">镜片在不遮挡术野的位置显示检验值、单位和采样时间</span>，供医生在合适的时机扫一眼（系统只调阅原始结果，不给出临床决策）。</p>
-    </div>
-
-    <div class="carriers">
-      <div class="carrier rv">
-        <div class="c-img"><img src="assets/web/A/s07_图片_12.jpg" alt="贴脸鼻夹传感器"></div>
-        <h4>患者端 · 贴脸鼻垫 / 鼻夹</h4>
-        <p>靠近口鼻采集信号，无感佩戴、成本最低，适配长期卧床与外出，是病人主力形态。</p>
-      </div>
-      <div class="carrier rv">
-        <div class="c-img"><img src="assets/web/A/s07_图片_11.jpg" alt="颈部贴附传感器"></div>
-        <h4>患者端 · 颈部贴附式</h4>
-        <p>从颈部采集皮肤传导信号与发声信号，作为鼻垫形态之外的备选采集通道。</p>
-      </div>
-      <div class="carrier rv">
-        <div class="c-img"><img src="assets/web/A/s06_图片_4.jpg" alt="医生端 AR 眼镜使用场景"></div>
-        <h4>医生端 · 医用轻量 AR 眼镜</h4>
-        <p>信息叠加在术野侧方视野，双手无菌也能完成查询、回显与多端同步。</p>
-      </div>
-      <div class="carrier rv">
-        <div class="c-img"><img src="assets/web/A/s05_图片_3.jpg" alt="床边实体按键"></div>
-        <h4>兜底 · 床边实体按键</h4>
-        <p>语音链路失效时的确定可达通路，按下即强制切换求助通道，覆盖语义分类。</p>
-      </div>
+    <div class="grid-4" style="margin-top:28px">
+      <figure class="pic tall rv" data-title="患者端 · 贴脸鼻垫／鼻夹" data-cap="靠近口鼻采集信号，无感佩戴、成本最低，适配长期卧床与外出，是病人主力形态。">
+        <div class="pic-img"><img src="assets/web/A/s07_图片_12.jpg" alt="贴脸鼻夹传感器"></div>
+        <figcaption><div class="p-title">鼻垫／鼻夹</div><div class="p-sub">主力采集形态</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="患者端 · 颈部贴附式" data-cap="从颈部采集皮肤传导信号与发声信号，作为鼻垫形态之外的备选通道。">
+        <div class="pic-img"><img src="assets/web/A/s07_图片_11.jpg" alt="颈部贴附传感器"></div>
+        <figcaption><div class="p-title">颈贴式</div><div class="p-sub">备选采集通道</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="医生端 · 医用轻量 AR 眼镜" data-cap="信息叠加在术野侧方视野，双手无菌也能完成查询、回显与多端同步。">
+        <div class="pic-img"><img src="assets/web/A/s06_图片_4.jpg" alt="医生端 AR 眼镜场景"></div>
+        <figcaption><div class="p-title">AR 眼镜</div><div class="p-sub">医生端反馈载体</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="兜底 · 床边实体按键" data-cap="语音链路失效时的确定可达通路，按下即强制切换求助通道，覆盖语义分类失效的边界。">
+        <div class="pic-img"><img src="assets/web/A/s05_图片_3.jpg" alt="床边实体按键"></div>
+        <figcaption><div class="p-title">实体按键</div><div class="p-sub">物理兜底通路</div></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ================= 04 案例 & 竞品分析 ================= -->
+<!-- ================= 04 竞品 ================= -->
 <section class="block" id="case">
   <div class="wrap">
     <div class="kicker rv">Part 04 · Benchmark</div>
-    <h2 class="sec-title rv">案例与竞品：各自解决了<em>一个局部问题</em></h2>
-    <p class="sec-lede rv">在 ICU 场景中，“不动手、不提高音量、大词汇量、强抗噪”很难同时满足；NasoVoce 的机会在于把这些约束放在同一套多载体方案里。</p>
+    <h2 class="sec-title rv">竞品：各解决了<em>一个局部问题</em></h2>
+    <p class="sec-lede rv">“不动手、不提高音量、大词汇量、强抗噪”很难同时满足；NasoVoce 补位在整条链路。</p>
 
-    <table class="tbl rv">
-      <thead>
-        <tr><th>方案</th><th>实现方式</th><th>主要局限 / 场景缺陷</th><th>NasoVoce 的补位</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><span class="hot" data-cap="眼动沟通仪：注视字母板逐字输入，设备昂贵、眼疲劳、速度慢"><img src="assets/web/new/comp_eye.jpg" alt="眼动沟通仪示意">眼动沟通仪</span></td>
-          <td>注视字母逐字输入</td>
-          <td>设备昂贵；虚弱患者眼疲劳，输入速度慢</td>
-          <td><span class="hot" data-cap="NasoVoce 补位：耳语自然表达，无需逐字注视，减少眼动与体力负担"><img src="assets/web/new/chain_trigger.jpg" alt="患者耳语采集示意">耳语自然表达，减少眼动负担</span></td>
-        </tr>
-        <tr>
-          <td><span class="hot" data-cap="手写 / 图片板：手写或手动指认图标，肢体无力时难以操作"><img src="assets/web/new/comp_board.jpg" alt="手持图片沟通板示意">手写 / 图片板</span></td>
-          <td>手写或手动指认</td>
-          <td>肢体无力、双手受限时难以操作</td>
-          <td><span class="hot" data-cap="NasoVoce 补位：无需手部动作，支持自由词汇，不靠指认图标"><img src="assets/web/new/chain_trigger.jpg" alt="免手耳语表达示意">无需手部动作，支持自由词汇</span></td>
-        </tr>
-        <tr>
-          <td><span class="hot" data-cap="普通麦克风 / AirPods：空气麦克风 + ASR，强噪下耳语易失效，语音隔离可能把耳语当噪声消除"><img src="assets/web/new/comp_mic.jpg" alt="无线耳机与噪声示意">普通麦克风 / AirPods</span></td>
-          <td>空气麦克风 + ASR</td>
-          <td>强噪下耳语识别失效；语音隔离可能消除耳语</td>
-          <td><span class="hot" data-cap="NasoVoce 补位：骨皮振动提供物理抗噪通道，双输入融合降噪"><img src="assets/web/A/s02_图片_3.png" alt="双输入融合架构示意">骨皮振动提供物理抗噪通道</span></td>
-        </tr>
-        <tr>
-          <td><span class="hot" data-cap="肌电静默语音：面部肌电传感，词汇依赖训练集，难以自由对话与倾诉"><img src="assets/web/new/comp_semg.jpg" alt="面部肌电传感示意">肌电静默语音</span></td>
-          <td>面部肌电传感</td>
-          <td>词汇依赖训练集，难以自由对话与倾诉</td>
-          <td><span class="hot" data-cap="NasoVoce 补位：Whisper 开放词汇转写，支持更自由的表达与情绪倾诉"><img src="assets/web/A/s02_图片_3.png" alt="双传感转写链路示意">Whisper 转写支持更自由表达</span></td>
-        </tr>
-        <tr>
-          <td><span class="hot" data-cap="传统呼叫按钮：按键触发呼叫，只表达“需要人”，无法说明具体原因"><img src="assets/web/new/comp_button.jpg" alt="传统有线呼叫按钮示意">传统呼叫按钮</span></td>
-          <td>按键触发呼叫</td>
-          <td>只表达“需要人”，无法说明具体原因</td>
-          <td><span class="hot" data-cap="NasoVoce 补位：语义表达与确定性求助并存，急性诉求可直报，物理按键同时兜底"><img src="assets/web/new/chain_trigger.jpg" alt="语义表达与兜底示意">语义表达与确定性求助并存</span></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="grid-2" style="margin-top:28px">
-      <div class="card rv">
-        <h3>匹配结果：采集与识别可用，闭环仍需补齐</h3>
-        <p><span class="hot" data-cap="技术匹配评估：硬件采集与识别 ✓/△；意图确认与反馈闭环 ✗；感知信号不等于执行动作"><img src="assets/web/D/d5.jpg" alt="技术匹配结果与核心发现">现有技术能把气声采到、转成文字，但 ICU 真实噪声与约 0.6 秒延迟会影响精度；更关键的是，原方案把“感知信号”（气声）直接等同于“执行动作”（呼叫护士），跳过了判断、确认与反馈——听到声音不等于听清意图，更不等于已经闭环。</span></p>
-      </div>
-      <div class="card rv">
-        <h3>本方案定位：不是再加一种输入设备，而是一套有分寸的医疗交互系统</h3>
-        <p><span class="hot" data-cap="四类用户与 NasoVoce 假设对照矩阵：患者、护士、医生、延展人群各有诉求"><img src="assets/web/D/d9.jpg" alt="用户与方案对照矩阵">对比五类替代方案后，NasoVoce 的补位不是单点硬件，而是一条完整链路：自由耳语 + 高抗噪 + 免手操作 + 意图分流 + 软硬件兜底。它同时服务两端——ICU 清醒插管、气切及发声受限的患者，与双手无菌、不能离开术野的手术室医护；采集靠近口鼻、确认落在对应端视野、告警归护士站，多载体分工，而不是把所有信息压在一块屏幕上。</span></p>
-      </div>
+    <div class="grid-5">
+      <figure class="pic tall rv" data-title="眼动沟通仪" data-cap="注视字母板逐字输入。设备昂贵、虚弱患者眼疲劳、输入慢；NasoVoce 用自然耳语替代逐字注视。">
+        <div class="pic-img"><img src="assets/web/new/comp_eye.jpg" alt="眼动沟通仪示意"></div>
+        <figcaption><div class="p-title">眼动仪</div><div class="p-sub">慢 · 累 · 贵</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="手写 / 图片板" data-cap="手写或手动指认图标；肢体无力、双手受限时难以操作。NasoVoce 无需手部动作，支持自由词汇。">
+        <div class="pic-img"><img src="assets/web/new/comp_board.jpg" alt="手持图片沟通板示意"></div>
+        <figcaption><div class="p-title">手写图板</div><div class="p-sub">受限于肢体力量</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="普通麦克风 / AirPods" data-cap="空气麦克风 + ASR；强噪下耳语易失效，语音隔离可能把耳语当噪声消除。骨皮振动提供物理抗噪通道。">
+        <div class="pic-img"><img src="assets/web/new/comp_mic.jpg" alt="无线耳机与噪声示意"></div>
+        <figcaption><div class="p-title">空气麦耳机</div><div class="p-sub">强噪易失效</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="肌电静默语音" data-cap="面部肌电传感；词汇依赖训练集，难以自由对话与倾诉。Whisper 开放词汇支持更自由表达。">
+        <div class="pic-img"><img src="assets/web/new/comp_semg.jpg" alt="面部肌电传感示意"></div>
+        <figcaption><div class="p-title">肌电语音</div><div class="p-sub">词汇受训练集限制</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="传统呼叫按钮" data-cap="只表达“需要人”，无法说明原因。NasoVoce 语义表达与确定性求助并存，物理按键同时兜底。">
+        <div class="pic-img"><img src="assets/web/new/comp_button.jpg" alt="传统呼叫按钮示意"></div>
+        <figcaption><div class="p-title">呼叫按钮</div><div class="p-sub">有动作，无原因</div></figcaption>
+      </figure>
     </div>
+
   </div>
 </section>
 
-<!-- ================= 05 产品定义 & 载体方案 ================= -->
+<!-- ================= 05 产品定义 ================= -->
 <section class="block" id="product">
   <div class="wrap">
     <div class="kicker rv">Part 05 · Product Definition</div>
-    <h2 class="sec-title rv">产品定义：从“听清声音”<em>到“理解意图”</em></h2>
-    <p class="sec-lede rv">把鼻梁双传感器耳语接口，升级为能识别需求、选择正确响应通道，并同时服务患者与医护的医疗交互系统。</p>
+    <h2 class="sec-title rv">方案：从听清声音，<em>到理解意图</em></h2>
+    <p class="sec-lede rv">先收敛四类痛点，再定四种载体。</p>
 
-    <div class="grid-2">
-      <div class="card rv">
-        <h3>产品定位</h3>
-        <p><span class="hot" data-cap="技术优先：基于 SONY CSL 的 NasoVoce 论文，形态为眼镜鼻托，能力是开放词汇低可听度识别；当前瓶颈是实时流式化与生理变异性"><img src="assets/web/D/d2.jpg" alt="项目技术定位概览">面向两类人群的低负担交互底座：一侧是 ICU 清醒插管、气切及发声受限患者，在不提高音量、不依赖手部操作的前提下完成表达；另一侧是手术室医护，在双手无菌、注意力不离术野的前提下完成查询与协作。链路为：耳语采集 → 意图识别 → 分级分流 → 多端反馈。</span></p>
-        <div style="margin-top:16px">
-          <span class="tag">耳语采集</span><span class="tag">意图识别</span><span class="tag">分级分流</span><span class="tag">多端反馈</span><span class="tag">医护协作</span>
-        </div>
-      </div>
-      <div class="card rv">
-        <h3>设计命题</h3>
-        <p><span class="hot" data-cap="两类典型场景：术后失声、抬手困难的重症患者；双手无菌、不能离开术野的医生"><img src="assets/web/D/d3.jpg" alt="患者与医生两类场景">让说不出话的人，不必费力证明自己的疼痛；也让系统在每一次回应里守住分寸——既不漏掉一声急性的疼，也不打扰一句深夜的想家。我们要做的不是“把声音放大”，而是替微弱的表达找到恰当的去处。</span></p>
-      </div>
+    <div class="grid-4">
+      <figure class="pic tall rv" data-title="痛点 · 环境噪声淹没" data-cap="呼吸机、监护仪持续轰鸣；普通麦克风难以提取气声，消费级语音隔离甚至会把耳语当作噪声消除。">
+        <div class="pic-img"><img src="assets/web/new/pain_noise.jpg" alt="ICU 设备噪声插画"></div>
+        <figcaption><div class="p-title">噪声淹没</div><div class="p-sub">气声被背景吃掉</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="痛点 · 身体活动受限" data-cap="插管患者无法高声表达；手写耗费体力，眼动设备成本高且容易疲劳。">
+        <div class="pic-img"><img src="assets/web/new/pain_limited.jpg" alt="卧床活动受限插画"></div>
+        <figcaption><div class="p-title">活动受限</div><div class="p-sub">举手、写字都费力</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="痛点 · 求助与自语混淆" data-cap="若分不清“需要护士执行动作”与“情绪宣泄”，就会延误求助，或造成护士站告警疲劳。">
+        <div class="pic-img"><img src="assets/web/new/pain_alarm.jpg" alt="告警疲劳插画"></div>
+        <figcaption><div class="p-title">诉求混淆</div><div class="p-sub">延误求助 · 刷屏打扰</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="痛点 · 速度与准确度冲突" data-cap="疼痛、憋气要快速响应；饮食、翻身等信息又必须准确，不能采用同一套确认策略。">
+        <div class="pic-img"><img src="assets/web/new/pain_speed.jpg" alt="速度与准确冲突插画"></div>
+        <figcaption><div class="p-title">快慢冲突</div><div class="p-sub">急性要快，慢性要准</div></figcaption>
+      </figure>
     </div>
 
-    <div class="grid-2" style="margin-top:28px">
-      <div class="card rv">
-        <h3>四大核心痛点</h3>
-        <ul>
-          <li><span class="hot" data-cap="环境噪声淹没：呼吸机、监护仪持续轰鸣，普通麦克风难以提取气声，消费级语音隔离甚至会把耳语当作噪声消除"><img src="assets/web/new/pain_noise.jpg" alt="ICU 设备噪声场景插画"><strong>环境噪声淹没：</strong>呼吸机、监护仪持续轰鸣；普通麦克风难以提取气声，消费级语音隔离甚至会把耳语当作噪声消除。</span></li>
-          <li><span class="hot" data-cap="身体活动受限：插管患者无法高声表达；手写耗费体力，眼动设备成本高且容易疲劳"><img src="assets/web/new/pain_limited.jpg" alt="卧床活动受限患者插画"><strong>身体活动受限：</strong>插管患者无法高声表达；手写耗费体力，眼动设备成本高且容易疲劳。</span></li>
-          <li><span class="hot" data-cap="求助与自语混淆：系统若无法区分“需要护士执行动作”与“情绪宣泄”，就会延误求助或造成护士站告警疲劳"><img src="assets/web/new/pain_alarm.jpg" alt="护士站告警疲劳插画"><strong>求助与自语混淆：</strong>系统若无法区分“需要护士执行动作”与“情绪宣泄”，就会延误求助或造成护士站告警疲劳。</span></li>
-          <li><span class="hot" data-cap="速度与准确度冲突：疼痛、憋气要快速响应；饮食、翻身等信息又必须准确，不能采用同一确认策略"><img src="assets/web/new/pain_speed.jpg" alt="紧急速度与表达准确冲突插画"><strong>速度与准确度冲突：</strong>疼痛、憋气要快速响应；饮食、翻身等信息又必须准确，不能采用同一确认策略。</span></li>
-        </ul>
-      </div>
-      <div class="card rv">
-        <h3>载体方案</h3>
-        <ul>
-          <li><span class="hot" data-cap="独立鼻夹传感器：无感佩戴、成本最低；适配长期卧床与外出，覆盖人群最广，病人主力形态"><img src="assets/web/A/s07_图片_12.jpg" alt="贴脸鼻夹传感器"><strong>独立鼻夹传感器：</strong>无感佩戴、成本最低；适配长期卧床与外出，覆盖人群最广，病人主力形态。</span></li>
-          <li><span class="hot" data-cap="口罩集成模块：集成在口罩鼻梁内侧，日常穿戴本身就成立，外人看不出正在操作的设备"><img src="assets/web/new/carrier_mask.jpg" alt="口罩集成传感器模块插画"><strong>口罩集成模块：</strong>集成在口罩鼻梁内侧，日常穿戴本身就成立，外人看不出正在操作的设备。</span></li>
-          <li><span class="hot" data-cap="AR 眼镜鼻托模组：藏在鼻托里的传感器，与视野内全息影像直接联动，主刀医生双手无菌也能操作"><img src="assets/web/A/s08_图片_3.jpg" alt="医生端 AR 眼镜镜片反馈"><strong>AR 眼镜鼻托模组：</strong>藏在鼻托里的传感器，与视野内全息影像直接联动，主刀医生双手无菌也能操作。</span></li>
-          <li><span class="hot" data-cap="床边实体按键：物理兜底通路，覆盖自动判断失效的边界情况"><img src="assets/web/new/comp_button.jpg" alt="床边实体呼叫按键"><strong>床边实体按键：</strong>物理兜底通路，覆盖自动判断失效的边界情况。</span></li>
-        </ul>
-      </div>
+    <div class="grid-4" style="margin-top:28px">
+      <figure class="pic tall rv" data-title="载体 · 独立鼻夹传感器" data-cap="无感佩戴、成本最低；适配长期卧床与外出，覆盖人群最广，是病人主力形态。">
+        <div class="pic-img"><img src="assets/web/A/s07_图片_12.jpg" alt="贴脸鼻夹传感器"></div>
+        <figcaption><div class="p-title">鼻夹</div><div class="p-sub">主力形态</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="载体 · 口罩集成模块" data-cap="集成在口罩鼻梁内侧，日常穿戴本身就成立，外人看不出正在操作设备。">
+        <div class="pic-img"><img src="assets/web/new/carrier_mask.jpg" alt="口罩集成传感器模块"></div>
+        <figcaption><div class="p-title">口罩模块</div><div class="p-sub">隐蔽 · 日常可穿</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="载体 · AR 眼镜鼻托模组" data-cap="藏在鼻托里的传感器，与视野内全息影像直接联动；主刀医生双手无菌也能操作。">
+        <div class="pic-img"><img src="assets/web/A/s08_图片_3.jpg" alt="AR 眼镜镜片反馈"></div>
+        <figcaption><div class="p-title">AR 鼻托</div><div class="p-sub">医生端联动视野</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="载体 · 床边实体按键" data-cap="物理兜底通路，覆盖自动判断失效的边界情况。">
+        <div class="pic-img"><img src="assets/web/new/comp_button.jpg" alt="床边实体呼叫按键"></div>
+        <figcaption><div class="p-title">实体按键</div><div class="p-sub">失败不失助</div></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- ================= 设计空间 · 全屏交互页 ================= -->
+<!-- ================= 设计空间 ================= -->
 <section class="block" id="space">
   <div class="wrap">
     <div class="kicker rv">Design Space · 2 × 3 × 3</div>
-    <h2 class="sec-title rv">设计空间：18 种组合里，<em>取差别最大的三个落点</em></h2>
-    <p class="sec-lede rv">沿「输入方式 · 解释深度 · 闭合方式」三个维度展开 2×3×3 共 18 种组合；点击右侧三个落点，查看各自的人群、闭合方式与适用场景。</p>
+    <h2 class="sec-title rv">设计空间：18 种组合，<em>取三个落点</em></h2>
+    <p class="sec-lede rv">沿「输入方式 · 解释深度 · 闭合方式」展开；点击右侧落点查看。</p>
 
     <div class="space-layout">
       <div class="space-frame rv" id="spaceFrame">
-        <img src="assets/pptx_B_old/design_space.png" alt="2×3×3 设计空间全景图：主动求助、主动静默、被动监护三个落点">
+        <img src="assets/pptx_B_old/design_space.png" alt="2×3×3 设计空间全景图：主动求助、主动静默、被动监护">
       </div>
       <div class="space-side">
         <div class="space-tabs" id="spaceTabs">
@@ -661,7 +436,7 @@
           <button class="space-tab" data-i="1">② 主动静默</button>
           <button class="space-tab" data-i="2">③ 被动监护</button>
         </div>
-        <div class="space-panel card rv">
+        <div class="space-panel rv">
           <h4 id="sp-title"></h4>
           <p id="sp-body"></p>
         </div>
@@ -670,12 +445,12 @@
   </div>
 </section>
 
-<!-- ================= 06 功能与交互机制 + 亮点 ================= -->
+<!-- ================= 06 功能与交互机制 ================= -->
 <section class="block" id="mechanism">
   <div class="wrap">
-    <div class="kicker rv">Part 06 · Mechanism & Highlights</div>
-    <h2 class="sec-title rv">功能与交互：两条闭环链路，<em>患者三向分流，医生无菌协作</em></h2>
-    <p class="sec-lede rv">点击「下一步」逐节点展开：从触发、采集、传导、接收到兜底、完成，每一环都标注所凭借的硬件与技术。先看患者链路，再看医生链路。</p>
+    <div class="kicker rv">Part 06 · Mechanism</div>
+    <h2 class="sec-title rv">交互：两条闭环链路</h2>
+    <p class="sec-lede rv">患者三向分流，医生无菌协作；逐节点展开，悬停图片看说明。</p>
 
     <!-- 患者链路 -->
     <div class="chain-card rv">
@@ -686,168 +461,186 @@
       <div class="chain-track" id="chainPatient">
         <div class="c-node">
           <div class="n-label">01 · 触发</div>
-          <h4>待机唤醒 / 按键触发</h4>
-          <p>患者气声、唤醒短语或床边按键发起；未进入交互时默认静默待机，不采集、不转写、不上报。</p>
-          <div class="meta">硬件：鼻夹 / 颈贴传感器 · 床边实体按键</div>
-          <p style="margin-top:8px"><span class="hot" data-cap="触发：患者轻声耳语或按下床边按键；待机状态不采集"><img src="assets/web/new/chain_trigger.jpg" alt="患者耳语触发示意">触发方式示意</span></p>
+          <h4>待机唤醒 / 按键</h4>
+          <div class="mini-pic"><img src="assets/web/new/chain_trigger.jpg" alt="患者耳语触发示意"></div>
+          <div class="meta">鼻夹 / 颈贴 · 床边按键</div>
         </div>
         <div class="c-node">
           <div class="n-label">02 · 采集</div>
-          <h4>双传感并行采集</h4>
-          <p>MEMS 麦克风采集气传导声音，V2S200D 振动传感器采集骨皮机械振动，两路信号并行送入后端。</p>
-          <div class="meta">硬件：MEMS Mic + V2S200D Vib</div>
-          <p style="margin-top:8px"><span class="hot" data-cap="双输入：Mic 声音通道 + Vib 振动通道并行采集"><img src="assets/web/A/s02_图片_3.png" alt="双输入采集架构图">双路采集示意</span></p>
+          <h4>双传感并行</h4>
+          <div class="mini-pic"><img src="assets/web/A/s02_图片_3.png" alt="双输入采集架构图"></div>
+          <div class="meta">MEMS Mic + V2S200D Vib</div>
         </div>
         <div class="c-node">
-          <div class="n-label">03 · 传导 · 增强</div>
-          <h4>D-DCCRN 双输入融合降噪</h4>
-          <p>两路信号联合处理，输出增强音频；融合通常优于单通道，强噪下部分指标仍可回退单振动通道。</p>
-          <div class="meta">技术：D-DCCRN 双输入融合模型（参数量约 28%）</div>
-          <p style="margin-top:8px"><span class="hot" data-cap="增强前后频谱对比：融合模型输出增强音频"><img src="assets/web/A/s03_图片_3.png" alt="频谱对比图">增强效果示意</span></p>
+          <div class="n-label">03 · 增强</div>
+          <h4>融合降噪</h4>
+          <div class="mini-pic"><img src="assets/web/A/s03_图片_3.png" alt="增强前后频谱对比"></div>
+          <div class="meta">D-DCCRN，参数量约 28%</div>
         </div>
         <div class="c-node">
-          <div class="n-label">04 · 传导 · 转写</div>
-          <h4>Whisper-Large-v2 语音转写</h4>
-          <p>将增强音频转为文本，抽取需求类型与紧急程度；−10dB 模拟强噪下 WER 约 13%，端侧平均推理 136.9ms。</p>
-          <div class="meta">技术：Whisper-Large-v2 ASR</div>
-          <p style="margin-top:8px"><span class="hot" data-cap="WER / CER 随噪声水平变化曲线，衡量转写精度边界"><img src="assets/web/A/s03_图片_5.png" alt="WER 与 CER 曲线">转写精度边界</span></p>
+          <div class="n-label">04 · 转写</div>
+          <h4>语音转文字</h4>
+          <div class="mini-pic"><img src="assets/web/A/s03_图片_5.png" alt="WER / CER 曲线"></div>
+          <div class="meta">Whisper-Large-v2 ASR</div>
         </div>
         <div class="c-node">
-          <div class="n-label">05 · 识别 · 分类</div>
-          <h4>意图分类与分级</h4>
-          <p>依据“是否需要医护动作”与“速度 / 准确度敏感性”，分为急性、慢性、情感三向分叉。</p>
-          <div class="meta">技术：意图分类 + 优先级判定</div>
-          <p style="margin-top:8px"><span class="hot" data-cap="闭环状态机：识别完成 → 意图确认 → 服务闭环"><img src="assets/web/D/d7.jpg" alt="交互闭环状态机示意">分类与闭环状态</span></p>
+          <div class="n-label">05 · 分类</div>
+          <h4>意图与分级</h4>
+          <div class="mini-pic"><img src="assets/web/D/d7.jpg" alt="交互闭环状态机示意"></div>
+          <div class="meta">急性 · 慢性 · 情感三向分叉</div>
+        </div>
+
+        <!-- 新增：患者二次确认（近旁屏幕 / 墙面天花板投影） -->
+        <div class="c-node" data-title="二次确认：近旁屏幕 / 墙面天花板投影" data-cap="慢性、情感等非急性需求，先把识别全文回显给患者。考虑到患者长期仰卧、不便低头看小屏，确认信息可投到床边近旁屏幕，或墙面／天花板投影上；患者用气声、点头或床边按键完成「确认 / 修改 / 取消」，确认后才写入护理档案与护士站，修改、取消均不产生上报。急性需求则跳过此步，直报求助。">
+          <div class="n-label">06 · 二次确认（新增）</div>
+          <h4>投影回显，再上报</h4>
+          <div class="mini-pic"><img src="assets/web/new/confirm_projection.jpg" alt="患者仰卧，墙面投影确认面板示意"></div>
+          <div class="meta">近旁屏幕 / 天花板投影 · 确认 / 修改 / 取消</div>
+        </div>
+
+        <div class="c-node">
+          <div class="n-label">分叉 ① · 急性</div>
+          <h4>不确认，直报</h4>
+          <div class="mini-pic"><img src="assets/web/A/s07_图片_8.jpg" alt="急性疼痛夜场景"></div>
+          <div class="meta">护士站告警 · AR 高亮 · 回执已通知</div>
         </div>
         <div class="c-node">
-          <div class="n-label">分叉 ① · 急性需求</div>
-          <h4>不确认直报，极速闭环</h4>
-          <p>“疼 / 憋气 / 想上厕所”判定急性，跳过二次确认：护士站红色告警 + 医护 AR 高亮；患者端回执“已通知医护人员”，护士接手后闭环。</p>
-          <div class="meta">出口：护士站告警 · 医护 AR · 患者回执</div>
-          <p style="margin-top:8px"><span class="hot" data-cap="急性需求：夜里伤口疼痛，识别后直报护士"><img src="assets/web/A/s07_图片_8.jpg" alt="急性疼痛夜场景">急性场景</span></p>
+          <div class="n-label">分叉 ② · 慢性</div>
+          <h4>确认后精准上报</h4>
+          <div class="mini-pic"><img src="assets/web/A/s07_图片_9.jpg" alt="慢性喝粥晨场景"></div>
+          <div class="meta">护理档案 · 护士站蓝灰记录</div>
         </div>
         <div class="c-node">
-          <div class="n-label">分叉 ② · 慢性需求</div>
-          <h4>二次确认，精准上报</h4>
-          <p>“想喝粥 / 抬高床头”先在镜片展示识别全文，患者确认 / 修改 / 取消后才写入护理档案与护士站；修改、取消均不产生上报。</p>
-          <div class="meta">出口：镜片回显 · 护理档案 · 护士站蓝灰记录</div>
-          <p style="margin-top:8px"><span class="hot" data-cap="慢性需求：饮食偏好，确认后再上报"><img src="assets/web/A/s07_图片_9.jpg" alt="慢性喝粥晨场景">慢性场景</span></p>
-        </div>
-        <div class="c-node">
-          <div class="n-label">分叉 ③ · 情感需求</div>
-          <h4>本地 AI 陪伴，零医护打扰</h4>
-          <p>“想家 / 睡不着”识别为无动作请求的情绪表达，转交端侧 AI 图文回应；医护端零通知，对话留在本地保护隐私；高危情绪人工升级。</p>
-          <div class="meta">出口：端侧 AI · 本地留存 · 隐私隔离</div>
-          <p style="margin-top:8px"><span class="hot" data-cap="情感需求：深夜想家，本地陪伴不打扰护士"><img src="assets/web/A/s07_图片_10.jpg" alt="情感夜想家场景">情感场景</span></p>
+          <div class="n-label">分叉 ③ · 情感</div>
+          <h4>本地陪伴，零打扰</h4>
+          <div class="mini-pic"><img src="assets/web/A/s07_图片_10.jpg" alt="情感夜想家场景"></div>
+          <div class="meta">端侧 AI · 本地留存 · 隐私隔离</div>
         </div>
         <div class="c-node">
           <div class="n-label">兜底 · 降级</div>
           <h4>三级降级，失败不失助</h4>
-          <p>置信度低：一级重试“没听懂，请再说一遍”；二级短句引导（疼 / 憋气 / 想上厕所 / 叫人，耳语数字或单字选择）；三级语音链路失效即按床边键，最高优先级声光呼叫。</p>
-          <div class="meta">硬件：床边实体按键 · 物理兜底通路</div>
-          <p style="margin-top:8px"><span class="hot" data-cap="兜底：语音失效时床边实体按键强制求助"><img src="assets/web/A/s05_图片_3.jpg" alt="床边按键兜底场景">物理兜底通路</span></p>
+          <div class="mini-pic"><img src="assets/web/A/s05_图片_3.jpg" alt="床边按键兜底场景"></div>
+          <div class="meta">重试 → 短句引导 → 床边按键声光呼叫</div>
         </div>
       </div>
       <div class="chain-ctrl">
         <button class="btn-step" type="button">下一步 →</button>
         <button class="btn-reset" type="button">重置</button>
-        <span class="chain-hint">逐节点展开患者链路；每个节点可悬浮查看配图。</span>
+        <span class="chain-hint">逐节点展开；节点图片可悬停查看说明。</span>
       </div>
     </div>
 
     <!-- 医生链路 -->
     <div class="chain-card rv">
       <div class="chain-head">
-        <h3>医生链路 · 无菌双手下的信息协作</h3>
+        <h3>医生链路 · 无菌双手下的协作</h3>
         <span class="who">扩展用户：手术室主刀医生 / 团队成员</span>
       </div>
       <div class="chain-track" id="chainDoctor">
         <div class="c-node">
           <div class="n-label">01 · 触发</div>
           <h4>唤醒词门控</h4>
-          <p>唤醒词“Naso 助手”开启指令响应；未带唤醒词的思考自语一律忽略，避免误触发。</p>
-          <div class="meta">硬件：AR 眼镜鼻托模组</div>
-          <p style="margin-top:8px"><span class="hot" data-cap="医生端：AR 眼镜鼻托采集，镜片侧方反馈"><img src="assets/web/A/s08_图片_3.jpg" alt="医生 AR 镜片显示结果">医生端载体示意</span></p>
+          <div class="mini-pic"><img src="assets/web/A/s08_图片_3.jpg" alt="医生 AR 镜片显示结果"></div>
+          <div class="meta">AR 眼镜鼻托模组</div>
         </div>
         <div class="c-node">
-          <div class="n-label">02 · 采集 · 增强 · 转写</div>
-          <h4>复用同一双传感后端</h4>
-          <p>与患者链共用 Mic+Vib 采集、D-DCCRN 融合降噪与 Whisper 转写，得到可核对的文本指令。</p>
-          <div class="meta">技术：D-DCCRN + Whisper ASR</div>
-          <p style="margin-top:8px"><span class="hot" data-cap="同一后端：双传感采集与融合增强后转写为文本"><img src="assets/web/A/s02_图片_3.png" alt="共享后端架构图">共享后端链路</span></p>
+          <div class="n-label">02 · 后端</div>
+          <h4>复用双传感后端</h4>
+          <div class="mini-pic"><img src="assets/web/A/s02_图片_3.png" alt="共享后端架构图"></div>
+          <div class="meta">融合降噪 + Whisper 转写</div>
         </div>
         <div class="c-node">
-          <div class="n-label">03 · 识别 · 意图</div>
-          <h4>四类手术场景意图</h4>
-          <p>术中资料查询 / 术中实时协助 / 全息多端同步 / 团队结构化指令，分别匹配不同反馈方式。</p>
-          <div class="meta">技术：意图分类 + 场景规则</div>
-          <p style="margin-top:8px"><span class="hot" data-cap="手术室团队协作：资料查询、实时协助、全息同步与静默指令"><img src="assets/web/A/s06_图片_4.jpg" alt="手术室团队协作场景">手术团队场景</span></p>
+          <div class="n-label">03 · 意图</div>
+          <h4>四类手术场景</h4>
+          <div class="mini-pic"><img src="assets/web/A/s06_图片_4.jpg" alt="手术室团队协作场景"></div>
+          <div class="meta">查询 · 协助 · 全息同步 · 指令</div>
         </div>
         <div class="c-node">
-          <div class="n-label">04 · 接收 · 确认</div>
-          <h4>按紧急度选择确认策略</h4>
-          <p>紧急查询免确认，直接叠加检验单；普通查询先提示并二次确认；AI 协助内容固定标注“仅供参考”。</p>
-          <div class="meta">出口：镜片回显 · 二次确认</div>
-          <p style="margin-top:8px"><span class="hot" data-cap="普通查询：镜片回显后二次确认，避免误调阅"><img src="assets/web/A/s08_图片_3.jpg" alt="镜片二次确认示意">确认策略示意</span></p>
+          <div class="n-label">04 · 确认</div>
+          <h4>按紧急度确认</h4>
+          <div class="mini-pic"><img src="assets/web/A/s08_图片_3.jpg" alt="镜片二次确认示意"></div>
+          <div class="meta">紧急免确认 · 普通先确认</div>
         </div>
         <div class="c-node">
-          <div class="n-label">05 · 反馈 · 多端</div>
+          <div class="n-label">05 · 反馈</div>
           <h4>多端静默推送</h4>
-          <p>检验值 / 图文参考叠加在术野侧方视野；全息模型主刀镜片、空间全息、大屏三端同步；团队指令转为结构化文本，静默推送到对应成员 AR 终端。</p>
-          <div class="meta">出口：AR 镜片 · 空间全息 · 大屏 · 成员终端</div>
-          <p style="margin-top:8px"><span class="hot" data-cap="维度扩展：AR 眼镜、全息影像与多端同步方案"><img src="assets/web/D/d6.jpg" alt="多端同步方案示意">多端反馈示意</span></p>
+          <div class="mini-pic"><img src="assets/web/D/d6.jpg" alt="多端同步方案示意"></div>
+          <div class="meta">AR · 空间全息 · 大屏 · 成员终端</div>
         </div>
         <div class="c-node">
-          <div class="n-label">06 · 闭环 · 红线</div>
+          <div class="n-label">06 · 红线</div>
           <h4>只取信息，不控设备</h4>
-          <p>系统只调阅原始结果、提供参考，不给出临床决策；语音严禁直接控制电刀、麻醉机、呼吸机等生命支持或手术设备。</p>
-          <div class="meta">红线：信息获取与协作边界</div>
-          <p style="margin-top:8px"><span class="hot" data-cap="压力测试与安全边界：多人在场、识别失败时的容错与触发边界"><img src="assets/web/D/d8.jpg" alt="压力测试与设计原则">安全边界梳理</span></p>
+          <div class="meta">不做临床决策 · 不控生命支持设备</div>
         </div>
       </div>
       <div class="chain-ctrl">
         <button class="btn-step" type="button">下一步 →</button>
         <button class="btn-reset" type="button">重置</button>
-        <span class="chain-hint">逐节点展开医生链路；每个节点可悬浮查看配图。</span>
+        <span class="chain-hint">逐节点展开；节点图片可悬停查看说明。</span>
       </div>
     </div>
 
-    <div class="hl">
-      <div class="h rv">
-        <div class="n">01</div>
-        <h4>从硬件到系统</h4>
-        <p>补齐算法论文未覆盖的医疗意图分层与多端分流。</p>
-      </div>
-      <div class="h rv">
-        <div class="n">02</div>
-        <h4>三层需求分流</h4>
-        <p>急性极速、慢性精准、情感隔离，分别匹配不同响应路径。</p>
-      </div>
-      <div class="h rv">
-        <div class="n">03</div>
-        <h4>软硬双重兜底</h4>
-        <p>语义判断与床边物理按键协同，识别失败仍可求助。</p>
-      </div>
-      <div class="h rv">
-        <div class="n">04</div>
-        <h4>实验数据支撑</h4>
-        <p>WER 约 13%、端侧推理 136.9 ms，为设计取舍提供依据。</p>
-      </div>
-      <div class="h rv">
-        <div class="n">05</div>
-        <h4>更有温度的交互</h4>
-        <p>将患者的情感倾诉纳入闭环，并隔离护理告警与本地陪伴。</p>
-      </div>
+    <div class="grid-5" style="margin-top:28px">
+      <figure class="pic tall rv" data-title="从硬件到系统" data-cap="补齐算法论文未覆盖的医疗意图分层与多端分流。">
+        <div class="pic-img"><img src="assets/pptx_A/s02_图片_3.png" alt="双输入音频增强架构图"></div>
+        <figcaption><div class="p-title">系统补位</div><div class="p-sub">分层 + 分流</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="三层需求分流" data-cap="急性极速、慢性精准、情感隔离，分别匹配不同响应路径。">
+        <div class="pic-img"><img src="assets/web/A/s07_图片_9.jpg" alt="慢性需求场景"></div>
+        <figcaption><div class="p-title">三向分流</div><div class="p-sub">快 · 准 · 静</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="软硬双重兜底" data-cap="语义判断与床边物理按键协同，识别失败仍可求助。">
+        <div class="pic-img"><img src="assets/web/new/comp_button.jpg" alt="物理兜底按键"></div>
+        <figcaption><div class="p-title">双重兜底</div><div class="p-sub">语义 + 物理</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="实验数据支撑" data-cap="WER 约 13%、端侧推理 136.9 ms，为设计取舍提供依据。">
+        <div class="pic-img"><img src="assets/web/A/s03_图片_6.png" alt="PESQ / STOI 评分曲线"></div>
+        <figcaption><div class="p-title">数据依据</div><div class="p-sub">误差与时延有据可依</div></figcaption>
+      </figure>
+      <figure class="pic tall rv" data-title="更有温度的交互" data-cap="把患者的情感倾诉纳入闭环，并隔离护理告警与本地陪伴。">
+        <div class="pic-img"><img src="assets/web/A/s07_图片_10.jpg" alt="情感陪伴场景"></div>
+        <figcaption><div class="p-title">情感闭环</div><div class="p-sub">被听见，也被尊重</div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 二次确认展示与交互逻辑 ================= -->
+<section class="block" id="confirm">
+  <div class="wrap">
+    <div class="kicker rv">Secondary Confirmation</div>
+    <h2 class="sec-title rv">二次确认：先回显，<em>再上报</em></h2>
+    <p class="sec-lede rv">非急性需求先把转写全文交回患者核对；确认无误才发送，可修改、可取消。</p>
+
+    <div class="grid-2">
+      <figure class="pic rv" data-title="近旁屏幕确认" data-cap="床边近旁平板／小屏回显系统转写的全文。患者躺卧时无需低头看眼镜：界面上方提示“请确认转写内容是否正确”，中部是转写语句，底部为「确认发送」与「不对／修改」；手指点选后才进入上报。">
+        <div class="pic-img"><img src="assets/Secondary_confirmation_ipad.jpg" alt="床边近旁屏幕二次确认示意"></div>
+        <figcaption><div class="p-title">近旁屏幕确认</div><div class="p-sub">小屏回显全文，点选确认 / 修改</div></figcaption>
+      </figure>
+      <figure class="pic rv" data-title="识别转写与确认闭环" data-cap="患者用气声回答（如“嗯，正确”），系统识别转写后再次回到确认面板：先呈现系统汇总的信息，再由患者确认发送。整条链路为「气声回答 → 转写结果 → 二次确认 → 上报或修改」。">
+        <div class="pic-img"><img src="assets/Secondary_confirmation_ai.png" alt="AI 识别转写与二次确认闭环示意"></div>
+        <figcaption><div class="p-title">识别转写闭环</div><div class="p-sub">气声回答 → 转写 → 再确认</div></figcaption>
+      </figure>
     </div>
 
-    <div class="grid-2" style="margin-top:28px">
-      <div class="card rv">
-        <h3>选定机制 · 闭环与状态机</h3>
-        <p><span class="hot" data-cap="选定方案：混合触发（监护+气声）+ 系统语音回显 + 患者二次气声确认的 ICU 交互闭环；含状态节点与 AR 视野微光反馈"><img src="assets/web/D/d7.jpg" alt="交互闭环与状态机示意图">减少系统把日常发音、吞咽、咳嗽或佩戴扰动误当成指令的风险；关键节点覆盖“识别完成 → 意图确认 → 服务闭环”。</span></p>
-      </div>
-      <div class="card rv">
-        <h3>设计原则 · 麦克风与触发边界</h3>
-        <p><span class="hot" data-cap="压力测试结果与设计原则：多人同时在场、技术识别失败时的容错与降级；麦克风位置与双重触发设计"><img src="assets/web/D/d8.jpg" alt="压力测试与设计原则梳理">在纯隐私密安全前提下，打造一条纯净的专属语音通道；语音链路失效时保留物理兜底，失败不等于失去求助能力。</span></p>
+    <div class="chain-card rv" style="margin-top:28px">
+      <div class="chain-head"><h3>确认环节的交互逻辑</h3><span class="who">适用于慢性 / 情感等非急性需求；急性需求跳过确认，直报求助</span></div>
+      <div class="chain-track">
+        <div class="c-node revealed">
+          <div class="n-label">01 · 回显</div>
+          <h4>回显全文</h4>
+          <p>把识别到的语句投到近旁屏幕，或墙面 / 天花板投影。</p>
+        </div>
+        <div class="c-node revealed">
+          <div class="n-label">02 · 核对</div>
+          <h4>患者核对</h4>
+          <p>用气声、点头或按键选择：确认发送 / 不对修改 / 取消。</p>
+        </div>
+        <div class="c-node revealed">
+          <div class="n-label">03 · 分流</div>
+          <h4>按选择分流</h4>
+          <p>确认后写入护理档案与护士站；修改回到转写，取消不产生上报。</p>
+        </div>
       </div>
     </div>
   </div>
@@ -857,34 +650,34 @@
 <section class="block" id="framework">
   <div class="wrap">
     <div class="kicker rv">Part 07 · Framework</div>
-    <h2 class="sec-title rv">设计框架：用双钻石推进，<em>用可用性原则守住体验</em></h2>
-    <p class="sec-lede rv">从真实约束出发，围绕“能否听清”与“听懂后去哪里”两类问题逐步收敛。</p>
+    <h2 class="sec-title rv">框架：双钻石推进，<em>可用性原则守底</em></h2>
+    <p class="sec-lede rv">围绕“能否听清”与“听懂后去哪里”逐步收敛。</p>
 
     <div class="diamond">
       <div class="d rv">
         <div class="step">Discover</div>
         <h4>发现</h4>
-        <p>调研患者生理限制、护士误报容忍度、强噪与无菌场景约束。</p>
+        <p>患者限制 · 护士容忍度 · 强噪与无菌约束</p>
       </div>
       <div class="d rv">
         <div class="step">Define</div>
         <h4>定义</h4>
-        <p>耳语能否被听清？识别后信息去往何处？明确需求分层逻辑。</p>
+        <p>能否听清？识别后信息去往何处？</p>
       </div>
       <div class="d rv">
         <div class="step">Develop</div>
         <h4>开发</h4>
-        <p>三条患者链路、语义 + 物理意图机制、三级失败降级。</p>
+        <p>三条患者链路 · 语义 + 物理机制 · 三级降级</p>
       </div>
       <div class="d rv">
         <div class="step">Deliver</div>
         <h4>交付</h4>
-        <p>Figma 交互 Demo、PPT / Poster / 设计报告，走查与验证迭代。</p>
+        <p>网页 · 海报 · 手卡 · 短剧，走查迭代</p>
       </div>
     </div>
 
-    <div class="grid-2" style="margin-top:28px">
-      <div class="card rv">
+    <div class="fw-grid">
+      <div class="fw-card rv">
         <h3>尼尔森可用性原则的体现</h3>
         <ul>
           <li><strong>系统状态可见：</strong>急性需求回执“已通知”；护士端红 / 蓝灰分级呈现。</li>
@@ -893,7 +686,7 @@
           <li><strong>错误恢复：</strong>重试、候选短句与床边按键构成三级降级。</li>
         </ul>
       </div>
-      <div class="card rv">
+      <div class="fw-card rv">
         <h3>Kano 模型 · 需求优先级</h3>
         <ul>
           <li><strong>基本型（必备属性）：</strong>信号可采集、转写可理解、求助通路不失效；缺失即极度不满。</li>
@@ -904,20 +697,20 @@
     </div>
 
     <div class="circle-row">
-      <div class="circle-card rv">
+      <div class="circle-card rv" data-title="Motivation · 动机" data-cap="被快速听见、被准确回应；不被打扰、不被误报，是患者与护士双方的共同动机。">
         <div class="badge">M</div>
-        <h4>Motivation · 动机</h4>
-        <p>被快速听见、被准确回应；不被打扰、不被误报，是患者与护士双方的共同动机。</p>
+        <h4>动机</h4>
+        <p>省力表达，被准确回应</p>
       </div>
-      <div class="circle-card rv">
+      <div class="circle-card rv" data-title="Ability · 能力" data-cap="低体力表达、免手操作；短句引导与实体按键兜底，把行动门槛降到卧床与无菌状态下仍可完成。">
         <div class="badge">A</div>
-        <h4>Ability · 能力</h4>
-        <p>低体力表达、免手操作；短句引导与实体按键兜底，把行动门槛降到卧床与无菌状态下仍可完成。</p>
+        <h4>能力</h4>
+        <p>卧床、无菌也能完成</p>
       </div>
-      <div class="circle-card rv">
+      <div class="circle-card rv" data-title="Prompt · 提示" data-cap="唤醒词、床边按键、系统询问在恰当时刻触发；待机时不采集、不打扰。">
         <div class="badge">P</div>
-        <h4>Prompt · 提示</h4>
-        <p>唤醒词、床边按键、系统询问在恰当时刻触发；待机时不采集、不打扰。</p>
+        <h4>提示</h4>
+        <p>该出声时才出声</p>
       </div>
     </div>
   </div>
@@ -941,55 +734,43 @@
         <div class="ring-badge"><span>N</span></div>
       </div>
 
-      <div class="big-statement">让说不出话的人<em>被听见。</em><br>也让听得见的系统，<em>懂得分寸。</em></div>
-      <p class="sec-lede rv" style="margin:22px auto 0">一套鼻梁双传感交互底座，连接 ICU 患者沟通与手术室医护协作；真正的设计价值，是在不同意图之间做出安全、准确、不过度打扰的选择。</p>
+      <div class="big-statement">让说不出话的人<em>被听见。</em><br>也让系统，<em>懂得分寸。</em></div>
 
       <div class="summary-keywords">
         <div class="kw-card rv">
           <div class="kw">被听见</div>
-          <p>微弱耳语也能被准确采集、转写与回应，不必费力证明自己的疼痛。</p>
+          <p>微弱耳语也能被采集、转写与回应。</p>
         </div>
         <div class="kw-card rv">
           <div class="kw">懂分寸</div>
-          <p>急性直报、慢性确认、情感隔离，信息各归其位，告警不被闲聊稀释。</p>
+          <p>急性直报、慢性确认、情感隔离，告警不被稀释。</p>
         </div>
         <div class="kw-card rv">
           <div class="kw">有温度</div>
-          <p>把情绪倾诉纳入闭环，也守住隐私、安全与不打扰的边界。</p>
+          <p>把倾诉纳入闭环，也守住隐私、安全与边界。</p>
         </div>
-      </div>
-    </div>
-
-    <div class="qa">
-      <div class="q rv">
-        <h4>Q1 · 13% 字错误率，敢用于医疗吗？</h4>
-        <p>按链路设计：急性需求只抓核心语义；慢性需求必须二次确认。该数据来自 −10 dB 模拟强噪声实验，尚未完成真实临床人体验证。</p>
-      </div>
-      <div class="q rv">
-        <h4>Q2 · 与原论文有什么区别？</h4>
-        <p>论文侧重双传感器硬件与识别算法；本方案补充医疗意图分层、响应分流与软硬件兜底。</p>
       </div>
     </div>
 
     <p class="foot-note rv">
-      资料来源：NasoVoce, CHI 2026, arXiv:2603.10324v1；《脚本 2》；《详细设计》。<br>
-      注：性能数值来自模拟强噪声实验，尚未完成真实临床人体验证；AI 陪伴不能替代心理干预，高危情绪需人工升级。<br>
+      资料来源：NasoVoce, CHI 2026, arXiv:2603.10324v1<br>
+      性能数值来自模拟强噪声实验，尚未完成真实临床人体验证；AI 陪伴不能替代心理干预，高危情绪需人工升级。<br>
       交互设计概论 · 期末 Project · 华浩悦、崔若祺 · 2026.11
     </p>
   </div>
 </footer>
 
-<!-- ================= hover popup ================= -->
+<!-- ================= 文字浮层 ================= -->
 <div id="pop" aria-hidden="true">
-  <img src="" alt="">
-  <div class="pop-cap"></div>
+  <div class="pop-title"></div>
+  <div class="pop-body"></div>
 </div>
 
 <script>
-  // ---------- hover popup ----------
+  // ---------- 文字浮层：悬停 / 点击图片，弹出说明文字 ----------
   const pop = document.getElementById('pop');
-  const popImg = pop.querySelector('img');
-  const popCap = pop.querySelector('.pop-cap');
+  const popTitle = pop.querySelector('.pop-title');
+  const popBody = pop.querySelector('.pop-body');
   let hideTimer = null;
 
   function positionPop(e){
@@ -1001,31 +782,37 @@
     pop.style.left = Math.max(8, x) + 'px';
     pop.style.top = Math.max(8, y) + 'px';
   }
-
-  document.addEventListener('mouseover', function(e){
-    const t = e.target.closest('.hot');
-    if(!t) return;
-    const img = t.querySelector('img');
-    if(!img) return;
+  function showPop(t, e){
     clearTimeout(hideTimer);
-    popImg.src = img.src;
-    popImg.alt = img.alt || '';
-    popCap.textContent = t.dataset.cap || '';
+    popTitle.textContent = t.dataset.title || '';
+    popBody.textContent = t.dataset.cap || '';
     pop.classList.add('on');
     positionPop(e);
-  });
+  }
+  function hidePop(){
+    pop.classList.remove('on');
+    hideTimer = setTimeout(function(){ popTitle.textContent = ''; popBody.textContent = ''; }, 260);
+  }
 
+  document.addEventListener('mouseover', function(e){
+    const t = e.target.closest('.pic, .c-node, .circle-card');
+    if(!t) return;
+    if(!t.dataset.cap) return;
+    showPop(t, e);
+  });
   document.addEventListener('mousemove', function(e){
     if(pop.classList.contains('on')) positionPop(e);
   });
-
   document.addEventListener('mouseout', function(e){
-    const t = e.target.closest('.hot');
+    const t = e.target.closest('.pic, .c-node, .circle-card');
     if(!t) return;
-    if(!t.contains(e.relatedTarget)){
-      pop.classList.remove('on');
-      hideTimer = setTimeout(function(){ popImg.src = ''; }, 260);
-    }
+    if(!t.contains(e.relatedTarget)) hidePop();
+  });
+  // 触屏 / 点击：点一下弹出，再点别处收起
+  document.addEventListener('click', function(e){
+    const t = e.target.closest('.pic, .c-node, .circle-card');
+    if(t && t.dataset.cap){ showPop(t, e); e.stopPropagation(); return; }
+    if(!e.target.closest('#pop')) hidePop();
   });
 
   // ---------- chain stepper ----------
@@ -1043,20 +830,13 @@
 
     if(btn){
       btn.addEventListener('click', function(){
-        if(idx < nodes.length - 1){
-          idx++;
-          show(idx);
-        }
-        if(idx >= nodes.length - 1){
-          btn.disabled = true;
-          btn.textContent = '闭环已完成 ✓';
-        }
+        if(idx < nodes.length - 1){ idx++; show(idx); }
+        if(idx >= nodes.length - 1){ btn.disabled = true; btn.textContent = '闭环已完成 ✓'; }
       });
     }
     if(reset){
       reset.addEventListener('click', function(){
-        idx = 0;
-        show(0);
+        idx = 0; show(0);
         if(btn){ btn.disabled = false; btn.textContent = '下一步 →'; }
       });
     }
@@ -1064,26 +844,14 @@
 
   // ---------- design space tabs ----------
   const spaceData = [
-    {
-      title: '主动求助 · 人 · 补全 · 他人承接',
-      body: '无喉病房 / 夜间护理。患者主动发起表达，系统补全语义并转写，由护士站确认、告警响应；人是发起者，他人承接闭环。'
-    },
-    {
-      title: '主动静默 · 人 · 转写 · 自身闭合',
-      body: '手术室 / 介入科。低负担的被动表达，转写后由本人确认闭合，信息不打扰无关人员；人发起，自身完成确认。'
-    },
-    {
-      title: '被动监护 · 机 · 推断 · 系统确认',
-      body: 'ICU / 居家随访。设备持续推断患者状态，系统确认后介入风险预警与隔离；机器发起推断，系统确认后闭环。'
-    }
+    { title: '主动求助 · 人 · 补全 · 他人承接', body: '无喉病房 / 夜间护理。患者主动发起表达，系统补全语义并转写，由护士站确认、告警响应；人是发起者，他人承接闭环。' },
+    { title: '主动静默 · 人 · 转写 · 自身闭合', body: '手术室 / 介入科。低负担的被动表达，转写后由本人确认闭合，信息不打扰无关人员；人发起，自身完成确认。' },
+    { title: '被动监护 · 机 · 推断 · 系统确认', body: 'ICU / 居家随访。设备持续推断患者状态，系统确认后介入风险预警与隔离；机器发起推断，系统确认后闭环。' }
   ];
   const spaceTabs = document.getElementById('spaceTabs');
   const spTitle = document.getElementById('sp-title');
   const spBody = document.getElementById('sp-body');
-  function renderSpace(i){
-    spTitle.textContent = spaceData[i].title;
-    spBody.textContent = spaceData[i].body;
-  }
+  function renderSpace(i){ spTitle.textContent = spaceData[i].title; spBody.textContent = spaceData[i].body; }
   if(spaceTabs){
     renderSpace(0);
     spaceTabs.addEventListener('click', function(e){
@@ -1105,9 +873,7 @@
       const dy = (e.clientY - r.top) / r.height - .5;
       spaceImg.style.transform = 'translate(' + (dx * 10) + 'px,' + (dy * 8) + 'px)';
     });
-    spaceFrame.addEventListener('mouseleave', function(){
-      spaceImg.style.transform = 'translate(0,0)';
-    });
+    spaceFrame.addEventListener('mouseleave', function(){ spaceImg.style.transform = 'translate(0,0)'; });
   }
 
   // ---------- scroll reveal ----------
@@ -1120,7 +886,6 @@
       });
     }, { threshold: 0.12 });
     rvEls.forEach(function(el){ io.observe(el); });
-    // 兜底：IO 异常或离线场景下，1.2s 后仍未揭示的元素直接可见，避免内容残留隐藏
     setTimeout(function(){
       rvEls.forEach(function(el){ el.classList.add('in'); });
       document.querySelectorAll('.c-node').forEach(function(n){ n.classList.add('revealed'); });

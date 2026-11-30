@@ -5,6 +5,9 @@
 archive_index_v0.html
 archive_index_v1.html
 
+# 本地工作目录（v2 网页与素材已同步到仓库根目录，此目录不入库）
+final_pre/
+
 # 重复的源文件目录
 /项目思考汇报-0102-v2/
 
